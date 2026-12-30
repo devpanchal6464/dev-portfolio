@@ -313,7 +313,7 @@
     // after the figure leaves the viewport; it remains its own click target.
     if(inCase){
       const heroX=lanternPosition.x,viewRight=x+vw/scale;
-      caseHeading.style.opacity=String((1-ease(seg(Math.abs(heroX-720),210,400)))*ease(seg(p,3.01,3.13))*ease(seg(Math.abs(heroX-720),125,175)));
+      caseHeading.style.opacity=String((1-ease(seg(Math.abs(heroX-720),210,400)))*ease(seg(p,3.01,3.13)));
       for(const button of murtiButtons){
         const r=Corridor.byKey[button.dataset.case],wall=r.inscription;
         const distance=Math.abs(r.world-heroX);
@@ -326,8 +326,7 @@
         const shown=p>=hallStart&&distance<410&&(figureVisible||inscriptionVisible);
         // Keep lettering legible rather than compositing it across the
         // traveller's silhouette when he passes directly in front.
-        const actorClearance=ease(seg(Math.abs(wall.center-heroX),wall.width/2+8,wall.width/2+58));
-        const opacity=p>=hallStart?proximity*illumination*framed*actorClearance:0;
+        const opacity=p>=hallStart?proximity*illumination*framed:0;
         button.style.setProperty('--inscription-light',opacity.toFixed(3));
         button.classList.toggle('inscription-lit',shown&&opacity>.055);
         button.tabIndex=shown?0:-1;button.setAttribute('aria-hidden',String(!shown));
