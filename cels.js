@@ -156,7 +156,7 @@ const cellarAnchors={
 };
 const cellarImages={walk:[],front:[]};
 for(const kind of ['walk','front'])for(let i=0;i<8;i++){
- const im=new Image();im.src='assets/actor/'+(kind==='walk'?'lantern-walk':'stairs-front')+'-'+i+'.webp';cellarImages[kind].push(im);
+ const im=SceneAssets.image('assets/actor/'+(kind==='walk'?'lantern-walk':'stairs-front')+'-'+i+'.webp','alley');cellarImages[kind].push(im);
 }
 function cellarFrame(kind,i){
  const tag='cellar-'+kind+i;if(frames[tag])return frames[tag];const tile=cellarImages[kind][i];
@@ -189,7 +189,7 @@ function cellarDraw(ctx,pose){
 // The low root passage uses a surveyed, already-painted recovery cel.
 // Its shoes stay on the stone; a modest mesh deformation preserves the
 // bent trouser silhouette and the original hair, face and clothing.
-const duckImage=new Image();duckImage.src='assets/rasatala/water-7.webp';
+const duckImage=SceneAssets.image('assets/rasatala/water-7.webp','rasatala');
 function duckFrame(){
  if(frames.duck)return frames.duck;
  if(!duckImage.complete||!duckImage.naturalWidth)return null;

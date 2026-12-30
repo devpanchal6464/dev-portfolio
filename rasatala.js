@@ -4,8 +4,8 @@ window.RasatalaJourney=(()=>{
  const $=id=>document.getElementById(id),stage=$('stage'), W=1214,H=683,A='assets/rasatala/';
  const c=(v,l=0,h=1)=>Math.max(l,Math.min(h,v)),m=(a,b,t)=>a+(b-a)*t,q=(p,a,b)=>c((p-a)/(b-a)),e=t=>t*t*(3-2*t),P=(x,y)=>({x,y});
  const make=(p,tag,cls)=>{const n=document.createElement(tag);n.className=cls;p.append(n);return n};
- const img=(p,file,cls)=>{const n=make(p,'img',cls);n.src=file;n.alt='';n.draggable=false;return n};
- const scene=plate=>{const n=make(stage,'div','camera lift-camera ras-camera');stage.insertBefore(n,$('gatePassage'));img(n,A+plate+'.webp','landscape');n.setAttribute('aria-hidden','true');return n};
+ const img=(p,file,cls)=>{const n=make(p,'img',cls);SceneAssets.register(n,file,'rasatala');n.alt='';n.draggable=false;return n};
+ const scene=plate=>{const n=make(stage,'div','camera lift-camera ras-camera');stage.insertBefore(n,$('gatePassage'));img(n,A+plate+'.webp','landscape');n.setAttribute('aria-hidden','true');n.hidden=true;return n};
  const dock=scene('dock'),river=scene('river'),deep=scene('underwater'),eye=scene('eyes-closed'),root=scene('banyan'),passage=scene('root-shaft'),court=scene('testimonials');
  const transit=scene('blood-shaft'),final=scene('final-wide63'); court.classList.add('well-court');final.classList.add('approved-final');
  const cameras=[dock,river,deep,eye,root,passage,court,transit,final],old=['caseCamera','liftShaftCamera','talatalaCamera','bridgeCamera','mahatalaCamera'];
@@ -15,7 +15,7 @@ window.RasatalaJourney=(()=>{
  const dockLight=light(dock),riverLight=light(river);
  // The dock uses one painted background; only the physical hull moves.
  const spriteNames=[...Array.from({length:8},(_,i)=>'board-'+i),...Array.from({length:8},(_,i)=>'water-'+i),'act-2','act-3','act-4','act-5','act-6','act-7','stand','lantern','stool','snake','smoke','broken-lantern','impact','boat','dock','river','underwater','eyes-closed','eyes-open','banyan'];
- const images=Object.fromEntries(spriteNames.map(f=>{let im=new Image();im.src=A+f+'.webp';return [f,im]}));
+ const images=Object.fromEntries(spriteNames.map(f=>{let im=SceneAssets.image(A+f+'.webp','rasatala');return [f,im]}));
  // Clean, cropped sprite cels. Feet/seat anchors stay tied to the world
  // surface rather than interpolating between the image rectangles.
  // Per-cel head measurements in original pixels; every pose shares a
@@ -95,10 +95,10 @@ window.RasatalaJourney=(()=>{
  stage.insertBefore(film,$('gatePassage'));
  film.setAttribute('aria-hidden','true');
  const filmCtx=film.getContext('2d',{alpha:false});
- const filmWall=Object.assign(new Image(),{src:A+'blood-shaft.webp'});
+ const filmWall=SceneAssets.image(A+'blood-shaft.webp','rasatala');
  const filmInset=document.createElement('canvas'),filmInsetCtx=filmInset.getContext('2d');let filmInsetFrame=-1,filmInsetSource=null;
- const filmSheets=['entry','inside','exit'].map(name=>({image:Object.assign(new Image(),{src:A+'film59-'+name+'.webp'+(name==='entry'?'':'?v=66')}),cols:3,rows:4,count:12}));
- const filmFrames=['entry','inside','exit'].map(name=>Array.from({length:12},(_,i)=>Object.assign(new Image(),{src:A+'film60/'+name+'-'+String(i).padStart(2,'0')+'.webp'+((name==='exit'&&i>=3&&i<=5)||(name==='inside'&&i===7)?'?v=66':'')})));
+ const filmSheets=['entry','inside','exit'].map(name=>({image:SceneAssets.image(A+'film59-'+name+'.webp'+(name==='entry'?'':'?v=66'),'film-'+name),cols:3,rows:4,count:12}));
+ const filmFrames=['entry','inside','exit'].map(name=>Array.from({length:12},(_,i)=>SceneAssets.image(A+'film60/'+name+'-'+String(i).padStart(2,'0')+'.webp'+((name==='exit'&&i>=3&&i<=5)||(name==='inside'&&i===7)?'?v=66':''),'film-'+name)));
  // The whole stage is a fixed viewport, while the optical camera rotates
  // a larger painting behind it. Constant diagonal overscan guarantees
  // that no image edge can ever enter the viewport at any roll angle.

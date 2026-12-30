@@ -10,7 +10,7 @@
   const terraceEnd={x:750,y:1215},stairs=[terraceEnd,{x:770,y:1190},{x:795,y:1170},{x:819,y:1148},{x:845,y:1126},{x:872,y:1103},{x:900,y:1080},{x:925,y:1058},{x:949,y:1037},{x:977,y:1011}];
   const gate={x:977,y:1011},insideGate={x:990,y:985},exitGate={x:82,y:510},arrival={x:230,y:618},achievementEnd={x:645,y:630},hatchEdge={x:1195,y:609},hatchCenter={x:1225,y:584};
   const motion=window.PaintMotion;person.appendChild(motion.canvas);window.LadderRig.decorate($('landscape'),camera);actor.style.display='none';shadow.style.display='none';
-  for(const family of [["unified-action",8],["unified-book",4],["stairs-front",8],["stairs-bare",8],["door-act",6],["lantern-walk",8]])for(let i=0;i<family[1];i++){const im=new Image();im.src="assets/actor/"+family[0]+"-"+i+".webp";}
+  // Later animation frames are registered with SceneAssets.
   function cel(node,family,frame,position,facing=1,scale=1,verticalCorrection=1){
     const asset='url("assets/actor/'+family+'-'+frame+'.webp")';
     if(node.style.backgroundImage!==asset)node.style.backgroundImage=asset;
@@ -65,7 +65,7 @@
     viewport={w:stage.clientWidth,h:stage.clientHeight};cameraPose=null;
     for(const panel of [homePanel,aboutPanel,achievementPanel,casePanel]){const target=panel===casePanel?caseCamera:mq.matches?stage:panel===achievementPanel?achievementCamera:camera;if(panel.parentElement!==target)target.appendChild(panel);}
     for(const [name,progress] of Object.entries(destinations)){const anchor=$(name);if(anchor)anchor.style.top=scrollForProgress(progress)+'px';}
-    raw=progressFromScroll();if(initial===true){p=raw;prevP=raw;}
+    raw=progressFromScroll();if(initial===true){p=0;prevP=0;}
   }
   addEventListener('resize',measure,{passive:true});mq.addEventListener('change',measure);
   addEventListener('scroll',()=>{raw=progressFromScroll();lastScrollAt=performance.now();},{passive:true});
@@ -130,8 +130,8 @@
         next=Math.max(next,Math.min(p,cinematicEnd)-dt*.00105);
       }
     }
-    p=next;
-    if(Math.abs(p-raw)<.00005)p=raw;
+    p=SceneAssets.advance(p,next,raw);
+    if(Math.abs(p-raw)<.00005&&Math.abs(p-next)<.0000001)p=raw;
     window.RasatalSound?.setProgress(p);
     const delta=p-prevP;if(Math.abs(delta)>.000025){dir=delta>0?1:-1;lastMove=now;}prevP=p;
     if(p>=caseStop){

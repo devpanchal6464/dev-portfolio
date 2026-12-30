@@ -4,12 +4,17 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#392e28">
 <meta name="description" content="Dev Panchal — Digital Marketing Executive. An illustrated portfolio.">
 <title>Dev Panchal — Portfolio</title><link rel="stylesheet" href="style.css?v=72">
-<link rel="preload" href="assets/landscape.webp" as="image"><link rel="preload" href="assets/achievements.webp" as="image"><link rel="preload" href="assets/actor/pigment-walk.webp" as="image"><link rel="preload" href="assets/actor/ladder-rear.webp" as="image">
+<link rel="preload" href="assets/landscape.webp" as="image"><link rel="preload" href="assets/actor/pigment-walk.webp" as="image"><link rel="preload" href="assets/actor/ladder-rear.webp" as="image">
+<style>
+.scene-dormant{display:none!important}
+#sceneLoadStatus{position:absolute;top:76px;left:23px;z-index:40;color:#f3ddb2;background:#241a15e6;border:1px solid #97734c;padding:8px 12px;font:14px Georgia,serif;border-radius:3px;pointer-events:none}
+#sceneLoadStatus[hidden]{display:none!important}
+</style>
 </head>
 <body>
 <a class="skip" href="#about">Skip to About Me</a>
 <main id="journey">
-<div class="stage" id="stage">
+<div class="stage" id="stage"><div id="sceneLoadStatus" role="status" hidden>Loading next scene…</div>
   <div class="camera" id="camera">
     <img class="landscape" id="landscape" src="assets/landscape.webp" alt="An antique Indian miniature-style painting of green hills, an indigo sky, a wooden ladder and a weathered inscribed wall.">
     <div class="shadow" id="shadow" aria-hidden="true"></div>
@@ -28,8 +33,8 @@
       <p class="about-specialties">SEO · Performance marketing · Analytics</p>
     </section>
   </div>
-  <div class="camera chapter-two" id="achievementCamera" aria-hidden="true">
-    <img class="landscape" src="assets/achievements.webp" alt="An open miniature-painted courtyard with four ornate individual pillars, a cave entrance and a weathered stone floor.">
+  <div class="camera chapter-two scene-dormant" id="achievementCamera" data-scene-group="courtyard" aria-hidden="true">
+    <img class="landscape" data-scene-src="assets/achievements.webp" data-scene="courtyard" alt="An open miniature-painted courtyard with four ornate individual pillars, a cave entrance and a weathered stone floor.">
     <div class="cellar-doorway" aria-hidden="true"><div id="hatchLid" class="hatch-lid"></div></div>
     <div id="actionActor" class="action-actor" aria-hidden="true"></div>
     <section class="achievement plaque" id="achievementPanel" aria-labelledby="achHeading" inert>
@@ -43,8 +48,8 @@
       </dl>
     </section>
   </div>
-  <div class="camera chapter-three" id="caseCamera" aria-hidden="true">
-    <img class="landscape" src="assets/archive.webp" alt="A narrow ancient painted underground passage with five dormant mythological murtis, stone steps and a rope pulley platform.">
+  <div class="camera chapter-three scene-dormant" id="caseCamera" data-scene-group="alley" aria-hidden="true">
+    <img class="landscape" data-scene-src="assets/archive.webp" data-scene="alley" alt="A narrow ancient painted underground passage with five dormant mythological murtis, stone steps and a rope pulley platform.">
     <div id="handLantern" class="hand-lantern" aria-hidden="true"></div><div class="lantern-light" id="lanternLight" aria-hidden="true"></div>
     <div class="lantern-actor" id="lanternActor" aria-hidden="true"></div>
     <h2 class="cellar-inscription" id="caseHeading"><span>Alley of</span> <strong>Case Studies</strong></h2>
@@ -58,13 +63,13 @@
       </div>
     </section>
   </div>
-  <div class="camera lift-camera" id="liftShaftCamera" aria-hidden="true">
-    <img class="landscape" src="assets/lift-shaft.webp" alt="">
+  <div class="camera lift-camera scene-dormant" id="liftShaftCamera" data-scene-group="lift" aria-hidden="true">
+    <img class="landscape" data-scene-src="assets/lift-shaft.webp" data-scene="lift" alt="">
     <div id="shaftActor" class="lantern-actor" aria-hidden="true"></div>
     <div id="shaftLight" class="lantern-light" aria-hidden="true"></div>
   </div>
-  <div class="camera lift-camera" id="talatalaCamera" aria-hidden="true">
-    <img class="landscape" src="assets/talatala.webp" alt="A worn underground painted chamber, the lift landing at left and a wooden footbridge at right.">
+  <div class="camera lift-camera scene-dormant" id="talatalaCamera" data-scene-group="lift" aria-hidden="true">
+    <img class="landscape" data-scene-src="assets/talatala.webp" data-scene="lift" alt="A worn underground painted chamber, the lift landing at left and a wooden footbridge at right.">
     <section id="leadershipPanel" class="leadership-inscription" aria-labelledby="leadershipHeading" inert>
       <h2 id="leadershipHeading">Leadership<br>Philosophy</h2>
       <ul><li>Data-driven decisions</li><li>Continuous learning</li><li>Team empowerment</li></ul>
@@ -73,16 +78,16 @@
     <div class="talatala-roof" aria-hidden="true"></div>
     <div id="talatalaLight" class="lantern-light" aria-hidden="true"></div>
   </div>
-  <div class="camera lift-camera" id="bridgeCamera" aria-hidden="true">
-    <img id="bridgePlate" class="landscape" src="assets/mahatala-bridge.webp" alt="A suspended rope bridge between the two painted chambers over the same underground reservoir.">
+  <div class="camera lift-camera scene-dormant" id="bridgeCamera" data-scene-group="bridge" aria-hidden="true">
+    <img id="bridgePlate" class="landscape" data-scene-src="assets/mahatala-bridge.webp" data-scene="bridge" alt="A suspended rope bridge between the two painted chambers over the same underground reservoir.">
     <canvas id="bridgeFlex" class="bridge-flex" width="1671" height="941" aria-hidden="true"></canvas>
     <div id="bridgeActor" class="lantern-actor" aria-hidden="true"></div>
     <div class="bridge-posts" aria-hidden="true"></div>
     <div id="bridgeLight" class="lantern-light" aria-hidden="true"></div>
   </div>
-  <div class="camera lift-camera" id="mahatalaCamera" aria-hidden="true">
-    <img class="landscape" src="assets/mahatala.webp" alt="A painted underground reservoir, serpent murals, stone ledge and a moored wooden ferry.">
-    <img class="mahatala-stool" src="assets/rasatala/stool.webp" alt="" aria-hidden="true">
+  <div class="camera lift-camera scene-dormant" id="mahatalaCamera" data-scene-group="bridge" aria-hidden="true">
+    <img class="landscape" data-scene-src="assets/mahatala.webp" data-scene="bridge" alt="A painted underground reservoir, serpent murals, stone ledge and a moored wooden ferry.">
+    <img class="mahatala-stool" data-scene-src="assets/rasatala/stool.webp" data-scene="bridge" alt="" aria-hidden="true">
     <section id="skillsPanel" class="skills-inscription" aria-labelledby="skillsHeading" inert>
       <h2 id="skillsHeading">Skills &amp; Tools</h2>
       <ul><li>SEO · Technical SEO</li><li>Google Ads · Meta Ads</li><li>GA4 · Search Console · GTM</li><li>WordPress · Canva</li></ul>
@@ -118,15 +123,15 @@
 <dialog id="murtiReader" aria-labelledby="murtiTitle">
   <div class="murti-scene" aria-hidden="true">
     <div class="murti-shot" id="murtiShot">
-      <img class="murti-scene-art" src="assets/archive.webp" alt="">
-      <img class="murti-scene-art murti-eyes" id="murtiEyes" src="assets/murti-awake.webp" alt="">
-      <img class="murti-scene-art murti-mouth" id="murtiMouth" src="assets/murti-awake.webp" alt="">
+      <img class="murti-scene-art" data-scene-src="assets/archive.webp" data-scene="alley" alt="">
+      <img class="murti-scene-art murti-eyes" id="murtiEyes" data-scene-src="assets/murti-awake.webp" data-scene="alley" alt="">
+      <img class="murti-scene-art murti-mouth" id="murtiMouth" data-scene-src="assets/murti-awake.webp" data-scene="alley" alt="">
     </div>
     <div class="murti-vignette"></div>
-    <img class="murti-witness" src="assets/actor/lantern-walk-0.webp" alt="">
+    <img class="murti-witness" data-scene-src="assets/actor/lantern-walk-0.webp" data-scene="alley" alt="">
   </div>
   <div class="speech-cloud">
-    <img src="assets/speech-cloud.webp" class="cloud-art" alt="">
+    <img data-scene-src="assets/speech-cloud.webp" data-scene="alley" class="cloud-art" alt="">
     <article class="cloud-content" tabindex="0" aria-label="Case study details">
       <h2 id="murtiTitle"></h2>
       <p class="cloud-client" id="murtiClient"></p>
@@ -136,5 +141,5 @@
   <div class="murti-controls"><button type="button" id="murtiListen">Listen</button><button type="button" id="murtiClose">Return to alley</button></div>
   <div class="border" aria-hidden="true"></div>
 </dialog>
-<script src="cels.js" defer></script><script src="ladder-rig.js" defer></script><script src="motion.js" defer></script><script src="corridor.js?v=72" defer></script><script src="cellar-motion.js" defer></script><script src="lift-journey.js" defer></script><script src="rasatala.js?v=66" defer></script><script src="soundscape.js?v=67" defer></script><script src="app.js?v=72" defer></script><script src="narration.js" defer></script><script src="cases.js" defer></script>
+<script src="asset-loader.js?v=73" defer></script><script src="cels.js?v=73" defer></script><script src="ladder-rig.js" defer></script><script src="motion.js" defer></script><script src="corridor.js?v=72" defer></script><script src="cellar-motion.js" defer></script><script src="lift-journey.js" defer></script><script src="rasatala.js?v=73" defer></script><script src="soundscape.js?v=67" defer></script><script src="app.js?v=73" defer></script><script src="narration.js" defer></script><script src="cases.js" defer></script>
 </body></html>

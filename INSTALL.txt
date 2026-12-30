@@ -1,0 +1,18 @@
+RASATAL DESCENT — v73 performance patch
+
+1. Extract the five website files into your existing local GitHub portfolio
+   folder (the one containing index.html). Replace the four existing files.
+   asset-loader.js is new. Do not replace style.css, assets or the resume.
+2. Open CMD in that folder and run:
+   git add index.html asset-loader.js app.js cels.js rasatala.js
+   git commit -m "Optimise progressive scene loading"
+   git push
+3. After GitHub Pages deploys, hard refresh with Ctrl+F5.
+4. Test Home, the Case Studies reader, leadership/skills, and Contact.
+   Throttled connections may briefly show "Loading next scene..." rather
+   than advance into an unloaded painting.
+
+This patch changes how existing assets are loaded, not their visual
+quality or total size. No artwork or audio files have been changed.
+The patch is based on v72. If you have independently changed any of the
+four replaced files, merge those changes first; style.css is untouched.
