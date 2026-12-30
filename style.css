@@ -1,0 +1,1351 @@
+:root{color-scheme:light;--ink:#40291f;--red:#813a2d;--cream:#ecd7b0}
+*{box-sizing:border-box}html{scroll-behavior:auto;background:#392e28}body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--ink);overscroll-behavior-y:none}button,a{font:inherit;color:inherit}button{cursor:pointer}a:focus-visible,button:focus-visible{outline:3px solid #f3d794;outline-offset:5px}#journey{height:450vh;position:relative}.stage{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;isolation:isolate;background:#c6a476}.camera{position:absolute;left:0;top:0;width:1024px;height:1536px;transform-origin:0 0;will-change:transform}.landscape{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;user-select:none;pointer-events:none}.person{position:absolute;transform-origin:50% 100%;pointer-events:none;will-change:transform;z-index:2}.person img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:sepia(.10) saturate(.82) contrast(.97);transform-origin:50% 100%;user-select:none;pointer-events:none}.shadow{position:absolute;border-radius:50%;background:rgba(64,41,31,.32);filter:blur(3px);z-index:1;transform:translate(-50%,-50%);pointer-events:none}
+.plaque{position:absolute;text-align:center;color:#542b20;z-index:3;text-shadow:0 1px 0 #f0d9af55;transform-origin:center;transition:opacity .38s,transform .45s;display:flex;flex-direction:column;align-items:center;justify-content:center}.plaque h1,.plaque h2,.plaque p{margin:0}.plaque h1{font-size:44px;font-weight:600;line-height:1.02;letter-spacing:-1.4px;font-variant:small-caps}.plaque h2{font-size:36px;line-height:1.05;font-weight:600}.ornament{color:#974c35;font-size:22px;line-height:1;margin-bottom:8px}.role{font-size:20px;margin-top:9px!important;font-style:italic;line-height:1.2}.rule{width:50%;height:2px;background:#9c5141;margin:12px 0;opacity:.7}.description,.work p{font-size:17px;line-height:1.35;color:#4b3326}.links{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:16px}.plaque button{background:#823c2e;color:#f4e1bb;border:1px solid #6c3024;box-shadow:inset 0 0 0 2px #bb785d66,0 2px 0 #582b2477;border-radius:1px;padding:9px 16px;font-size:15px;transition:background .2s,transform .2s;white-space:nowrap}.plaque button:hover{background:#a4573e;transform:translateY(-2px)}.links a{font-size:15px;text-decoration-thickness:1px;text-underline-offset:4px;white-space:nowrap}.work .metric{font-size:26px;color:var(--red);margin:8px 0 12px;font-weight:bold}.metric small{font-size:16px;font-weight:normal}.navigation{position:absolute;left:18px;right:18px;top:14px;display:flex;align-items:center;justify-content:space-between;z-index:10;color:#432b20;background:linear-gradient(90deg,#e4c89fe8,#f1dcb8eb 50%,#e4c89fe8);border:1px solid #a1704e;box-shadow:0 2px 12px #29211844,inset 0 0 0 3px #ab785333;padding:7px 20px;min-height:51px}.navigation a{text-decoration:none;transition:color .2s;letter-spacing:.035em}.navigation a:hover{color:#9e3827}.wordmark{font-weight:bold;font-size:22px}.wordmark span{font-size:15px;margin-left:6px;color:#a6573c}.navigation nav{display:flex;gap:30px;font-size:17px}.navigation nav a{padding:6px 0;border-bottom:2px solid transparent}.navigation nav a[aria-current=page]{border-color:#9b4935}.resume{font-size:15px}.border{position:absolute;inset:5px;border:1px solid #c79559;box-shadow:inset 0 0 0 3px #35282266,0 0 0 8px #3d3025aa;pointer-events:none;z-index:11}.guide{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);z-index:10;display:flex;gap:10px;align-items:center;color:#f3e2be;background:#3d2e25c9;box-shadow:inset 0 0 0 1px #c0a1769c;padding:10px 17px;font-size:15px;white-space:nowrap;border:1px solid #a77c51;transition:opacity .3s;pointer-events:none}.guide-icon{font-size:25px;line-height:.7;animation:bob 2s ease-in-out infinite}@keyframes bob{50%{transform:translateY(3px)}}.trail{position:absolute;right:16px;top:50%;transform:translateY(-50%);z-index:10;display:flex;flex-direction:column;align-items:center;gap:8px;background:#e6cda9e8;border:1px solid #9c6c48;padding:10px 7px;color:#654736;font-size:12px}.line{height:85px;width:1px;background:#9d775a;position:relative}.line i{position:absolute;left:-4px;top:0;width:9px;height:9px;background:#903e2f;border:1px solid #572d25;border-radius:50%;transform:translateY(-50%)}.anchor{position:absolute;height:1px;left:0;top:0}#work{top:calc(100% - 100vh)}.skip{position:fixed;top:4px;left:4px;background:#fff8e6;padding:10px;z-index:30;transform:translateY(-200%)}.skip:focus{transform:none}
+@media(max-width:650px){.navigation{top:9px;left:12px;right:12px;padding:5px 12px;min-height:44px}.navigation nav{gap:20px;font-size:15px}.wordmark{font-size:19px}.resume{font-size:13px}.trail{right:8px;font-size:10px;padding:6px 4px;top:55%}.line{height:60px}.guide{bottom:12px;font-size:13px;padding:8px 12px}.border{inset:3px}.plaque{background:linear-gradient(105deg,#eddbb5f2,#e7c69bed);border:1px solid #986c4b;box-shadow:inset 0 0 0 3px #b7835e44,0 5px 18px #4e382844;padding:16px}.plaque h1{font-size:44px}.plaque h2{font-size:36px}.role{font-size:20px}.description{font-size:17px}.desktop-only{display:none}}
+@media(prefers-reduced-motion:reduce){.guide-icon{animation:none}.plaque,.navigation a,.plaque button{transition:none}}
+@media(min-width:651px){
+.home{left:661px;top:279px;width:331px;height:180px}
+.home .ornament{font-size:14px;margin-bottom:5px}.home h1{font-size:39px}.home .role{font-size:17px;margin-top:5px!important}.home .rule{margin:8px 0;width:47%;height:1px}.home .description{font-size:14px}.home .links{margin-top:9px;gap:13px}.home button{font-size:13px;padding:6px 11px}.home .links a{font-size:13px}
+.work{left:638px;top:768px;width:250px;height:275px}.work h2{font-size:32px}.work .description,.work p{font-size:17px}.work button{font-size:13px}
+}
+@media(max-width:650px){.stage>.plaque{left:50%;bottom:57px;width:min(87vw,385px);height:auto;transform:translateX(-50%);z-index:8;min-height:158px;padding:12px 13px}.stage>.plaque h1{font-size:32px}.stage>.plaque h2{font-size:28px}.stage>.plaque .role{font-size:16px;margin-top:4px!important}.stage>.plaque .ornament{font-size:16px;margin-bottom:4px}.stage>.plaque .rule{margin:6px 0}.stage>.plaque .description,.stage>.plaque p{font-size:14px}.stage>.plaque .links{margin-top:9px}.stage>.plaque button{font-size:13px;padding:7px 12px}.stage>.work .metric{font-size:22px;margin:5px 0 9px}}
+.stage{overflow:clip}
+@media(min-width:651px){.navigation{left:auto;right:24px;top:19px;gap:26px;min-height:44px;padding:6px 17px;background:linear-gradient(100deg,#e8cfa5ee,#f0dcb9ec);box-shadow:0 2px 7px #29211830,inset 0 0 0 2px #ab785333}.navigation nav{gap:22px}.trail{left:19px;right:auto;top:50%;background:#e6cda9df}}
+.motion-canvas{position:absolute;inset:0;width:320px;height:285px;display:block;pointer-events:none}
+.person:has(.motion-canvas){filter:none}
+.motion-canvas{filter:saturate(.74) sepia(.11) contrast(.91) blur(.32px)}
+
+.extra-rungs{position:absolute;inset:0;width:1024px;height:1536px;pointer-events:none;z-index:1}
+
+/* Art-directed typography and controls: dark mineral ink on the existing
+   plaster, with lightly distressed manuscript-style cartouches. */
+:root { --ink:#3d2116; --red:#8f3928; --cream:#edcda0; }
+.landscape { filter:none; }
+.motion-canvas {filter:saturate(1.06) contrast(1.12) brightness(.97) sepia(.025); }
+.plaque {color:#3f2015;text-shadow:0 .45px 0 #69432422;}
+.plaque h1 {font-variant:normal;letter-spacing:-.8px;font-weight:700;}
+.plaque .role {font-style:normal;font-weight:600;color:#48281b;}
+.plaque .description {color:#44271a;}
+.plaque button,.plaque .links a {
+  position:relative;isolation:isolate;display:inline-grid;place-items:center;
+  background:transparent;box-shadow:none;border:0;border-radius:0;
+  color:#482719;text-decoration:none;white-space:nowrap;
+  padding:10px 19px;min-height:35px;font-weight:600;
+  transition:color .22s,transform .22s,filter .22s;
+}
+.plaque button:before,.plaque .links a:before,
+.plaque button:after,.plaque .links a:after {
+  content:"";position:absolute;inset:0;z-index:-1;
+  clip-path:polygon(7% 0,93% 0,93% 7%,98% 14%,98% 31%,100% 36%,100% 64%,98% 69%,98% 86%,93% 93%,93% 100%,7% 100%,7% 93%,2% 86%,2% 69%,0 64%,0 36%,2% 31%,2% 14%,7% 7%);
+  background:#72442e;
+}
+.plaque button:after,.plaque .links a:after {
+  inset:1.5px; background:
+  linear-gradient(95deg,#edcda17a,#efd5b17a 65%,#dca76d78),
+  url('assets/landscape.webp') 84% 24% / 440px auto;
+  box-shadow:inset 0 0 0 2px #bc865877,inset 0 0 0 4px #82513955;
+}
+.plaque button:hover,.plaque .links a:hover {
+  background:transparent;transform:translateY(-1px);color:#842d1c;filter:drop-shadow(0 2px 1px #6f2b2844);
+}
+.plaque button:hover:after,.plaque .links a:hover:after {
+  background:linear-gradient(90deg,#e2b177aa,#f4dba5bb,#e2b177aa),url('assets/landscape.webp') 84% 23% / 440px auto;
+}
+.navigation {
+  isolation:isolate;min-height:42px;gap:0;
+  color:#3c2117;padding:5px 22px;background:transparent;border:none;box-shadow:none;
+}
+.navigation:before,.navigation:after {
+  content:"";position:absolute;inset:0;z-index:-1;
+  clip-path:polygon(3% 0,97% 0,97% 9%,99% 18%,99% 31%,100% 37%,100% 63%,99% 69%,99% 82%,97% 91%,97% 100%,3% 100%,3% 91%,1% 82%,1% 69%,0 63%,0 37%,1% 31%,1% 18%,3% 9%);
+  background:#693f29;
+}
+.navigation:after {inset:1.5px;background:linear-gradient(100deg,#e6bf8cc2,#f3d5a8c9,#e6bf8cc2),url('assets/landscape.webp') 82% 24% / 720px auto;box-shadow:inset 0 0 0 2px #b282576e;}
+.navigation nav {gap:0;}
+.navigation nav a,.navigation .resume {padding:7px 15px;letter-spacing:0;font-weight:600;font-size:16px;}
+.navigation nav a[aria-current=page] {border-bottom:0;color:#96382b;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;}
+.navigation .resume:before {content:"·";display:inline-block;margin-right:13px;color:#89513a;}
+.navigation nav a+a:before{content:"·";display:inline-block;margin-right:19px;color:#89513a;}
+.guide {bottom:14px;background:#5d3c28cf;color:#f3d9af;border:1px solid #af8053;box-shadow:inset 0 0 0 2px #dcb58c44;font-size:14px;letter-spacing:.03em;}
+.trail {background:transparent;box-shadow:none;border:0;color:#f8dbaa;text-shadow:0 1px 3px #372519;font-size:12px;}
+.trail .line{background:#d3aa7799}.trail .line i{background:#a7432c;border-color:#ebc99c;}
+.border{inset:4px;border:1px solid #ad8045;box-shadow:inset 0 0 0 2px #4d332555,0 0 0 6px #442e24aa;}
+@media(min-width:651px){
+ .home{left:633px;top:257px;width:369px;height:192px;}
+ .home h1{font-size:45px;line-height:1.08;}
+ .home .role{font-size:19px;margin-top:4px!important;line-height:1.1;}
+ .home .description{font-size:12.7px;margin-top:13px;line-height:1.3;}
+ .home .links{margin-top:11px;gap:15px;}
+ .home button,.home .links a{font-size:13.5px;padding:6px 17px;min-height:29px;}
+ .navigation{left:auto;right:22px;top:17px;padding:3px 13px;}
+ .trail{left:13px;}
+}
+@media(max-width:650px){
+ .navigation {left:auto;right:12px;padding:4px 9px;}
+ .navigation nav a,.navigation .resume {font-size:14px;padding:7px 8px;}
+ .navigation nav a+a:before,.navigation .resume:before{margin-right:8px;}
+ .stage>.home .description{margin-top:7px;font-size:13px;}
+ .stage>.home h1{font-size:32px;}
+ .stage>.plaque{background:linear-gradient(105deg,#eddbb5f5,#e7c69bf1),url('assets/landscape.webp') 84% 24% / 650px auto;}
+}
+/* Preserve the charcoal costume from the character sheet instead of
+   letting the warmer surroundings tint the entire figure gold. */
+.motion-canvas {filter:saturate(.75) contrast(1.20) brightness(.96);}
+.trail{display:none}
+.plaque button:after,.plaque .links a:after {
+  background:linear-gradient(100deg,#edcda17a,#efd5b17a 65%,#dca76d78),url('assets/landscape.webp') 88% 24% / 1200px auto;
+  box-shadow:inset 0 0 0 1px #c1936988,inset 0 0 0 3px #86573588;
+}
+.plaque button:hover:after,.plaque .links a:hover:after {
+  background:linear-gradient(90deg,#e2b177aa,#f4dba5bb,#e2b177aa),url('assets/landscape.webp') 88% 24% / 1200px auto;
+}
+.navigation:after{background:linear-gradient(100deg,#e6bf8cc2,#f3d5a8c9,#e6bf8cc2),url('assets/landscape.webp') 88% 24% / 1600px auto;}
+
+/* Align lettering with the actual plaster boundary, including the uneven
+   sloping red border above the left edge of the name. */
+#about{top:calc(100% - 100vh)}
+.about .rule{margin:10px 0;width:70%;height:1px;}
+.about-intro{font-size:15px;line-height:1.36;color:#4b2c1d;}
+.about-education{display:flex;flex-direction:column;gap:2px;align-items:center;margin-top:13px;padding:8px 0 7px;width:92%;border-top:1px solid #9c51416e;border-bottom:1px solid #9c51416e;}
+.about-education strong{font-size:18px;line-height:1.1;color:#6e3223;}
+.about-education span{font-size:14px;line-height:1.2;}
+.about .about-focus{font-size:12.5px;margin-top:10px;line-height:1.35;}
+@media(min-width:651px){
+  .home{left:697px;top:300px;width:280px;height:145px;}
+  .home h1{font-size:39px;line-height:1.08;white-space:nowrap;}
+  .home .role{font-size:17px;margin-top:4px!important;}
+  .home .description{font-size:12.7px;line-height:1.28;margin-top:10px;}
+  .home .links{gap:10px;margin-top:9px;}
+  .home button,.home .links a{font-size:12.7px;padding:6px 13px;min-height:26px;}
+  .about{left:678px;top:772px;width:218px;height:261px;}
+  .about h2{font-size:32px;}
+}
+@media(max-width:650px){
+  .stage>.about{min-height:218px;padding:14px 17px;}
+  .stage>.about .about-intro{font-size:16px;}
+  .stage>.about .about-focus{font-size:14px;}
+  .stage>.about .about-education{margin-top:9px;padding:6px 0;}
+}
+
+/* Four evenly distributed inscriptions, rather than a narrow vertical
+   stack. Align all text to a single center axis on the plaster. */
+.about {justify-content:center;}
+.about h2{line-height:1.08;}
+.about .rule {width:80%;margin:10px 0 12px;flex-shrink:0;}
+.about-role{font-size:20px;font-weight:600;line-height:1.2;color:#442619;}
+.about .about-intro{max-width:92%;font-size:15px;line-height:1.38;margin-top:10px;text-wrap:balance;}
+.about .about-education{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:6px;border:0;width:94%;padding:0;margin:12px 0 0;font-size:15px;font-weight:600;}
+.about-education strong{font-size:inherit;line-height:inherit;color:#593123;}
+.about-education span{font-size:inherit;line-height:inherit;}
+.about-focus{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;width:100%;padding:12px 0 0;margin:14px 0 0;border-top:1px solid #8f502d77;}
+.about .about-focus{font-size:13.8px;line-height:1.25;margin-top:14px;font-weight:500;}
+.about-focus li{display:grid;place-content:center;min-height:35px;border-left:1px solid #8f502d7a;padding:0 3px;}
+.about-focus li:first-child{border-left:0;}
+@media(max-width:650px){
+ .stage>.about{padding:15px 16px;}
+ .stage>.about .about-role{font-size:18px;}
+ .stage>.about .about-intro{font-size:15px;}
+ .stage>.about .about-education{padding:0;margin-top:9px;}
+ .stage>.about .about-focus{font-size:12px;}
+}
+
+/* About is a separate camera composition of the SAME painting.
+   Fit all lines inside the actual plaster, away from the red edging,
+   flower stalk, doorway and steps. */
+@media(min-width:651px){
+  .about{left:630px;top:807px;width:268px;height:235px;padding:4px 0;justify-content:center}
+  .about h2{font-size:34px;line-height:1.05;font-weight:600}
+  .about .rule{width:84%;margin:9px 0 9px}
+  .about-role{font-size:17px;line-height:1.2;white-space:nowrap}
+  .about .about-intro{font-size:14px;max-width:96%;line-height:1.33;margin-top:8px}
+  .about .about-education{font-size:15px;gap:5px;margin-top:10px;white-space:nowrap}
+  .about .about-focus{font-size:11.7px;line-height:1.25;padding-top:9px;margin-top:11px}
+  .about-focus li{padding:0 2px;min-height:30px}
+}
+
+/* Chapter one remains the original artwork. The landing is a wider shot,
+   and all lettering has independent safe margins inside the irregular wall. */
+#journey{height:852.5vh}
+#about{top:calc((100% - 100vh) * .4744186)}
+#achievements{top:calc(100% - 100vh)}
+@media(min-width:651px){
+ .about{left:637px;top:807px;width:242px;height:235px}
+ .about h2{font-size:32px}
+ .about-role{font-size:15.8px}
+ .about .about-intro{font-size:13.5px;max-width:97%}
+ .about .about-education{font-size:14.4px}
+ .about .about-focus{font-size:10.9px;line-height:1.28}
+}
+.chapter-two{height:683px;visibility:hidden}
+.chapter-two .landscape{object-fit:fill}
+.gate-passage{position:absolute;inset:0;z-index:6;pointer-events:none;opacity:0;background:#201917;will-change:opacity}
+.achievement{left:330px;top:173px;width:565px;height:296px;justify-content:center}
+.achievement h2{font-size:37px;font-weight:600;line-height:1.08}
+.achievement .rule{width:70%;margin:14px 0 8px;background:#8f502d;height:1px}
+.inscriptions{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;width:100%;margin:0;padding:0}
+.inscriptions>div{display:grid;justify-items:center;align-content:start;gap:5px;min-height:107px;padding:11px 12px 8px;border-bottom:1px solid #98634266}
+.inscriptions>div:nth-child(odd){border-right:1px solid #98634266}
+.inscriptions>div:nth-child(n+3){border-bottom:0}
+.inscriptions dt{font-size:39px;line-height:1;font-weight:600;color:#923d28;transition:color .25s,transform .25s}
+.inscriptions dd{margin:0;font-size:16px;font-weight:600;line-height:1.25}
+.inscriptions dd span{display:block;font-size:12.5px;font-weight:400;margin-top:5px}
+.inscriptions>div:hover dt{color:#b25937;transform:translateY(-2px)}
+@media(max-width:650px){
+ .navigation{right:8px;left:8px;justify-content:center;padding:4px 4px}
+ .navigation nav a,.navigation .resume{font-size:12px;padding:7px 5px}
+ .navigation nav a+a:before,.navigation .resume:before{margin-right:5px}
+ .stage>.achievement{bottom:58px;min-height:266px;padding:12px;width:min(92vw,410px)}
+ .stage>.achievement h2{font-size:27px}
+ .stage>.achievement .rule{margin:8px 0 2px}
+ .stage>.achievement .inscriptions>div{min-height:90px;padding:7px 3px}
+ .stage>.achievement .inscriptions dt{font-size:29px}
+ .stage>.achievement .inscriptions dd{font-size:13px}
+ .stage>.achievement .inscriptions dd span{font-size:11px}
+}
+
+/* Revised Pahari manuscript art direction: live mineral-ink typesetting
+   inside the blank painted surfaces, not over the landscape. */
+:root{--ink:#24190f;--cream:#f2d59a;--red:#813420}
+.navigation{top:19px;right:28px;left:auto;color:#fff0cd;padding:3px 15px;background:#142b48e8;box-shadow:0 1px 5px #0b1729aa;border:1px solid #ccaa6477;border-radius:2px}
+.navigation:before,.navigation:after{display:none}
+.navigation nav a,.navigation .resume{color:#fff0cd;font-weight:400;font-size:16px}
+.navigation nav a:hover,.navigation .resume:hover{color:#fff}
+.navigation nav a[aria-current=page]{color:#f5d789;text-decoration-color:#e4c276}
+.navigation nav a+a:before,.navigation .resume:before{color:#d3b975}
+.border{inset:0;border:15px solid transparent;border-image:url('assets/folio-frame.webp') 20 round;box-shadow:none;z-index:11}
+.guide{background:#172d43cc;color:#f4dfad;border-color:#c6a465;font-size:14px;bottom:20px}
+.plaque{color:#21180f;text-shadow:none}
+.plaque .role,.plaque .description,.about-role,.about .about-intro,.about .about-education strong{color:#21180f}
+.plaque button,.plaque .links a{font-weight:500;border:1.5px solid #52331c;border-radius:5px;background:#edc78933;color:#24190e;box-shadow:none}
+.plaque button:before,.plaque button:after,.plaque .links a:before,.plaque .links a:after{display:none}
+.plaque button:hover,.plaque .links a:hover{background:#7f371e;color:#fff0cd;filter:none}
+@media(min-width:651px){
+ .home{left:620px;top:260px;width:365px;height:164px}
+ .home h1{font-size:42px;letter-spacing:-.6px}
+ .home .role{font-size:18px;line-height:1.24}
+ .home .description{font-size:12.8px;margin-top:12px;line-height:1.25}
+ .home .links{margin-top:12px;gap:14px}
+ .home button,.home .links a{font-size:14px;padding:6px 15px}
+ .about{left:548px;top:855px;width:207px;height:172px;display:grid;grid-template-columns:1fr 1fr;align-content:center;gap:0 13px;padding:4px 0}
+ .about h2{grid-column:1/-1;font-size:25px;line-height:1.1;margin:0 0 7px}
+ .about .rule{display:none}
+ .about-role{grid-column:1/-1;white-space:normal;font-size:14px;line-height:1.22;margin-bottom:4px}
+ .about .about-intro{grid-column:1/-1;max-width:100%;font-size:11px;line-height:1.3;margin-top:4px}
+ .about .about-education{grid-column:1/-1;white-space:normal;width:100%;font-size:12px;line-height:1.22;margin:7px 0 0;gap:4px}
+ .about .about-focus{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));font-size:10.2px;line-height:1.16;border-top:1px solid #a37d4c88;padding:5px 0 0;margin:6px 0 0;gap:1px}
+ .about-focus li{border:0;min-height:24px;padding:0}
+ .about-focus li br{display:none}
+}
+@media(max-width:650px){
+ .navigation{left:10px;right:10px;top:10px;padding:3px 4px}
+ .navigation nav a,.navigation .resume{font-size:12px;padding:7px 3px}
+ .border{border-width:8px}
+ .stage>.plaque{background:#f3d6a1f2;border:1px solid #9d6d3b}
+ .guide{bottom:12px}
+}
+/* Distinct achievement architecture; each metric lives on its own medallion. */
+@media(min-width:651px){
+ .achievement{left:0;top:0;width:1024px;height:683px;display:block;pointer-events:none}
+ .achievement h2{position:absolute;left:320px;top:141px;width:382px;font-size:29px;line-height:1.08;text-align:center}
+ .achievement .rule{display:none}
+ .achievement .inscriptions{position:absolute;inset:0;display:block}
+ .achievement .inscriptions>div{position:absolute;top:276px;width:106px;height:111px;min-height:0;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:0!important}
+ .achievement .inscriptions>div:nth-child(1){left:207px}
+ .achievement .inscriptions>div:nth-child(2){left:397px}
+ .achievement .inscriptions>div:nth-child(3){left:586px}
+ .achievement .inscriptions>div:nth-child(4){left:769px}
+ .achievement .inscriptions dt{font-size:27px;line-height:1;color:#21180f}
+ .achievement .inscriptions dd{font-size:13.5px;line-height:1.13;color:#21180f;max-width:96px}
+ .achievement .inscriptions dd span{font-size:9.5px;line-height:1.15;margin-top:4px}
+ .achievement .inscriptions>div:hover dt{color:#8c351c;transform:translateY(-1px)}
+ .about .about-focus{font-size:10px;gap:1px 6px}
+}
+@media(min-width:651px){
+ .about .about-focus{width:91%;justify-self:center;gap:0 5px;margin-top:5px;padding-top:5px;font-size:10px}
+ .about-focus li{min-height:18px}
+ .about .about-intro{max-width:96%;justify-self:center}
+}
+
+/* Real facing pages: ink remains inside each individual page's floral margin
+   and does not run over the centre fold or the ornamental book border. */
+.about-page{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+@media(min-width:651px){
+ .about{left:551px;top:852px;width:201px;height:177px;padding:0;grid-template-columns:94px 94px;column-gap:13px;align-items:stretch;align-content:stretch}
+ .about-page{height:177px;padding:7px 2px 6px;color:#352819;gap:0}
+ .about-page-left{justify-content:center}
+ .about-page-left h2{font-size:20px;letter-spacing:-.45px;white-space:nowrap;margin:0 0 8px;line-height:1.1}
+ .about-page-left .about-role{font-size:13px;font-weight:600;line-height:1.17;white-space:normal;margin:0 0 7px;max-width:90px}
+ .about-page-left .about-intro{max-width:90px;font-size:11.7px;line-height:1.27;margin:0;text-wrap:pretty}
+ .about-page-right .about-education{display:flex;flex-direction:column;gap:4px;margin:0;align-items:center;max-width:90px;line-height:1.13;font-size:13px;white-space:normal}
+ .about-page-right .about-education strong{font-size:19px;line-height:1;color:#352819}
+ .about-page-right .about-education span{font-size:12.6px;line-height:1.2;color:#352819}
+ .about-page-right .about-focus{display:flex;flex-direction:column;align-items:stretch;gap:0;width:90px;margin:9px 0 0;padding:5px 0 0;border-top:1px solid #92734888;font-size:11.6px;line-height:1.18}
+ .about-page-right .about-focus li{display:block;min-height:0;padding:3px 1px;border:0}
+ .achievement h2{font-size:29px;top:144px;color:#3a2b1b;font-weight:600}
+ .achievement .inscriptions>div{top:284px;height:104px;width:106px;display:grid;grid-template-rows:34px 32px 28px;gap:2px;align-content:start;justify-items:center;padding:0 3px;align-items:center}
+ .achievement .inscriptions dt{font-size:26px;align-self:center;line-height:1;color:#3a2b1b;letter-spacing:-.3px}
+ .achievement .inscriptions dd{display:contents}
+ .achievement .inscriptions dd span{font-size:10.4px;line-height:1.19;margin:0;color:#554230}
+ .achievement .inscriptions .metric-label{display:block;font-size:13.2px;line-height:1.15;font-weight:600;color:#3a2b1b;max-width:100px}
+ .achievement .inscriptions .metric-detail{max-width:100px;font-weight:400;align-self:start}
+}
+@media(max-width:650px){
+ .stage>.about .about-page-left{gap:4px}
+ .stage>.about .about-page-right{padding-top:8px}
+ .stage>.about .about-education{display:flex;flex-direction:row;gap:5px;margin-top:0}
+ .stage>.about .about-focus{display:grid;grid-template-columns:repeat(2,1fr);margin-top:7px;padding-top:5px;gap:3px 8px}
+ .stage>.about .about-focus li{min-height:0;border:0}
+ .stage>.achievement .inscriptions .metric-label{display:block;font-weight:600;font-size:13px;color:#382718;margin:0}
+ .stage>.achievement .inscriptions .metric-detail{font-size:11px}
+}
+@media(min-width:651px){
+ .about{left:554px;top:864px;width:196px;height:151px;grid-template-columns:91px 91px;column-gap:14px}
+ .about-page{height:151px;padding:4px 2px}
+ .about-page-left h2{font-size:18px;margin:0 0 7px;letter-spacing:-.2px}
+ .about-page-left .about-role{font-size:12.6px;line-height:1.15;margin-bottom:8px}
+ .about-page-left .about-intro{font-size:11.5px;line-height:1.25;max-width:87px}
+ .about-page-right .about-education strong{font-size:18px}
+ .about-page-right .about-focus{font-size:11.3px;line-height:1.15;margin-top:7px;padding-top:5px;width:85px}
+ .about-page-right .about-focus li{padding:2px 1px}
+}
+@media(min-width:651px){
+ .about-page-right{transform:translateX(-3px)}
+ .about-page-right .about-focus li{padding:1.5px 1px}
+}
+
+/* The open biography is a quiet two-page composition, not a compressed résumé. */
+@media(min-width:651px){
+ .about{left:554px;top:862px;width:196px;height:157px;grid-template-columns:91px 91px;column-gap:14px}
+ .about-page{height:157px;padding:8px 1px}
+ .about-page-left h2{font-size:20px;margin:0 0 14px;letter-spacing:-.5px}
+ .about-page-left .about-role{font-size:15px;line-height:1.3;margin:0}
+ .about-page-right .about-education{font-size:14px;gap:6px}
+ .about-page-right .about-education strong{font-size:22px}
+ .about-page-right .about-education span{font-size:13px;line-height:1.2}
+ .about-page-right .about-focus{font-size:12.6px;line-height:1.25;margin-top:10px;padding-top:7px;gap:6px;border-top-color:#92734888}
+}
+#journey{height:1237.5vh}
+#about{top:calc((100% - 100vh) * .31384615)}
+#achievements{top:calc((100% - 100vh) * .66153846)}
+#case-studies{top:calc(100% - 100vh)}
+.chapter-three{height:683px;visibility:hidden}
+.case-section{left:0;top:0;width:1024px;height:683px;display:block}
+.case-section h2{position:absolute;left:260px;top:120px;width:520px;color:#f4d9a4;font-size:35px;text-shadow:0 2px 2px #32180e}
+.folios{position:absolute;inset:0;pointer-events:none}
+.folios button{position:absolute;top:255px;width:124px;height:164px;font-size:17px;font-weight:600;line-height:1.22;text-align:center;white-space:normal;padding:12px 8px;color:#352316;background:transparent;border:0;border-radius:0;pointer-events:auto;box-shadow:none;transition:background .25s,color .25s,filter .25s}
+.folios button:hover,.folios button:focus-visible{transform:none;background:#fee6b83d;color:#46220f;box-shadow:inset 0 0 0 2px #f8e0a8a0;filter:none}
+.folios button:nth-child(1){left:220px}.folios button:nth-child(2){left:368px}.folios button:nth-child(3){left:516px}.folios button:nth-child(4){left:664px}.folios button:nth-child(5){left:812px}
+#manuscript{border:0;padding:0;margin:0;position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;background:#291c17;overflow:hidden;color:#372619}
+#manuscript::backdrop{background:#261b16}
+#manuscript[open]{animation:open-folio .58s ease both}
+@keyframes open-folio{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+.reader-world{position:absolute;left:50%;top:50%;width:1024px;height:683px;transform:translate(-50%,-50%) scale(var(--reader-scale,1));transform-origin:center;overflow:hidden}
+.reader-art{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+.reader-pages{position:absolute;left:170px;top:137px;width:708px;height:421px;display:grid;grid-template-columns:1fr 1fr;gap:52px}
+.reader-page{overscroll-behavior:contain;overflow-y:auto;padding:10px 10px 18px;scrollbar-color:#9f7046 #c7a87355;scrollbar-width:thin;line-height:1.45;font-size:17px}
+.reader-page h2{font-size:27px;line-height:1.12;margin:0 0 10px}
+.reader-page h3{font-size:20px;color:#793820;margin:18px 0 6px}
+.reader-page h3:first-child{margin-top:0}
+.reader-page p{margin:0 0 12px}
+.reader-page .client{font-size:15px;color:#743b24;font-weight:600;border-bottom:1px solid #79573860;padding-bottom:10px}
+.reader-page ul{padding-left:19px;margin:6px 0 10px}
+.reader-page li{margin-bottom:8px}
+.reader-character{position:absolute;left:56px;bottom:57px;width:84px;height:165px;filter:saturate(.75) sepia(.08) contrast(.96);pointer-events:none}
+.reader-character:before{content:"";position:absolute;bottom:0;left:10%;width:95%;height:10px;border-radius:50%;background:#2d211c66;filter:blur(3px)}
+.reader-character img{position:relative;width:100%;height:100%;object-fit:contain;object-position:center bottom}
+.close-manuscript{position:absolute;top:22px;left:26px;background:#30211c;color:#ffe2b0;border:1px solid #c29c59;padding:10px 15px;font-size:15px}
+.close-manuscript:hover{background:#633b29}
+html.reading{overflow:hidden}
+@media(max-width:650px){
+ .navigation nav a,.navigation .resume{font-size:11px;padding:7px 3px}
+ .navigation nav a+a:before,.navigation .resume:before{margin-right:3px}
+ .stage>.case-section{display:flex;flex-direction:column;bottom:55px;min-height:0;gap:8px}
+ .stage>.case-section h2{position:static;width:auto;color:#342416;text-shadow:none;font-size:27px}
+ .stage>.case-section .folios{position:static;display:grid;grid-template-columns:1fr 1fr;gap:7px;width:100%}
+ .stage>.case-section .folios button{position:static;width:auto;height:auto;min-height:51px;border:1px solid #a17e4a;white-space:normal;background:#d5b6786b}
+ .reader-world{width:100%;height:100%;transform:none;left:0;top:0}
+ .reader-art{object-fit:cover;opacity:.55}
+ .reader-character{display:none}
+ .reader-pages{left:5%;top:78px;width:90%;height:calc(100% - 100px);display:block;background:#eed3a3;border:2px solid #ab824b;overflow:auto;padding:13px}
+ .reader-page{overflow:visible;font-size:16px;padding:4px}
+ .reader-page h2{font-size:24px}
+ .close-manuscript{top:16px;left:5%;font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){#manuscript[open]{animation:none}}
+@media(min-width:651px){
+ .case-section h2{left:282px;top:83px;width:460px;font-size:33px;color:#44291b;text-shadow:none}
+ .folios button{top:302px;width:115px;height:104px;font-size:17.5px;padding:6px}
+ .folios button:nth-child(1){left:233px}
+ .folios button:nth-child(2){left:383px}
+ .folios button:nth-child(3){left:528px}
+ .folios button:nth-child(4){left:678px}
+ .folios button:nth-child(5){left:827px}
+ .reader-pages{left:221px;top:163px;width:658px;height:324px;grid-template-columns:310px 310px;gap:38px}
+ .reader-page{padding:5px 9px 14px;font-size:15px}
+ .reader-page h2{font-size:24px}
+ .reader-page h3{font-size:19px;margin:15px 0 6px}
+ .reader-character{left:38px;bottom:30px;height:155px;width:80px}
+}
+@media(min-width:651px){
+ .about-page-right .about-focus{width:84px;line-height:1.3;gap:5px;}
+ .reader-pages{left:232px;width:647px;grid-template-columns:298px 310px;gap:39px;top:168px;height:316px}
+}
+
+/* Rasatal: the manuscript chamber is below the courtyard, not another palace. */
+.collapse-art{opacity:0;pointer-events:none;transition:none}
+.chapter-three{background:#141311;isolation:isolate}
+.chapter-three .landscape{filter:saturate(.78) brightness(.79) contrast(1.12)}
+.lantern-light{position:absolute;inset:0;z-index:4;pointer-events:none;--lx:500px;--ly:500px;--flicker:1;
+ background:radial-gradient(ellipse 550px 430px at var(--lx) var(--ly),rgba(255,190,99,.10) 0%,rgba(255,198,115,.025) 19%,rgba(15,14,20,.12) 44%,rgba(6,8,15,.55) 78%,rgba(3,4,9,.91) 100%);
+ opacity:var(--flicker)}
+.lantern-actor{position:absolute;width:147px;height:177px;z-index:5;pointer-events:none;--cel:0;background-image:url('assets/actor/lantern-cels.webp');background-repeat:no-repeat;background-size:400% 100%;background-position:calc(var(--cel)*100% / 3) 0;filter:sepia(.16) saturate(.79) contrast(1.06) drop-shadow(7px 5px 2px #0b070786)}
+.lantern-actor::before{content:"";position:absolute;bottom:-1px;left:26%;width:52%;height:8px;border-radius:50%;background:#0b0906aa;filter:blur(2px);z-index:-1}
+.case-section{z-index:6}
+.case-section h2{color:#e5c695;text-shadow:0 2px 3px #0b0b10;letter-spacing:.03em;font-weight:500}
+.folios button{background:transparent;border:0;color:#281b11;font-size:16px;line-height:1.12;filter:none;text-shadow:0 0 3px #ebd5ab88;min-height:0}
+.folios button:hover,.folios button:focus-visible{color:#25170c;background:#eed2a855;box-shadow:inset 0 0 0 1px #dcbd8177;filter:none}
+.case-section.approaching .folios button{pointer-events:none}
+.case-section.approaching .folios button:focus{outline:none}
+.reader-art{filter:saturate(.80) brightness(.83)}
+.reader-light{position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse 820px 490px at 130px 450px,#f9c77a17 0%,transparent 43%,#0709114d 78%,#08090ed9 100%)}
+.reader-pages{z-index:2;color:#221810}
+.reader-character.lantern-reader{width:147px;height:177px;left:34px;bottom:32px;background:url('assets/actor/lantern-cels.webp') 100% 0 / 400% 100% no-repeat;z-index:3;filter:saturate(.8) contrast(1.04)}
+.close-manuscript{z-index:4;background:#1d1714e6;color:#e6c893;border:1px solid #836640}
+.reader-page{scrollbar-color:#7f5b3b #c6a77533}
+@media(min-width:651px){
+ .about{left:626px;top:803px;width:257px;height:256px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;padding:7px 10px;text-align:center}
+ .about h2{font-size:33px;line-height:1.1;margin:0;color:#362215}
+ .about-role{font-size:17px;line-height:1.15;white-space:normal}
+ .about .about-intro{font-size:14px;line-height:1.35;margin:0;max-width:100%;text-wrap:balance}
+ .about .about-education{display:block;font-size:14px;margin:0;padding-top:8px;border-top:1px solid #90644188;white-space:normal}
+ .about .about-specialties{font-size:12.8px;line-height:1.3}
+ .case-section h2{top:50px;left:300px;width:424px;font-size:40px}
+}
+@media(max-width:650px){
+ .stage>.case-section{background:#201a17ed;border-color:#826e48;color:#ead4a9}
+ .stage>.case-section h2{color:#ead4a9;text-shadow:0 1px 3px #000}
+ .stage>.case-section .folios button{background:#59422c;color:#f3dfbf;border-color:#846745}
+ .stage>.about{gap:7px}
+ .stage>.about .about-specialties{font-size:13px}
+ .stage>.about .about-role{white-space:normal}
+}
+@media(min-width:651px){
+ .about{left:534px;top:749px;width:325px;height:285px;padding:14px 18px;gap:13px}
+ .about h2{font-size:37px}
+ .about-role{font-size:20px}
+ .about .about-intro{font-size:16px}
+ .about .about-education{font-size:16px}
+ .about .about-specialties{font-size:14.2px}
+ .case-section h2{top:110px;left:303px;width:418px;font-size:35px;letter-spacing:.02em;color:#dbbe90}
+ .folios button{padding:1px 3px;line-height:1.12;font-size:15px;text-shadow:none;box-shadow:none;min-height:0}
+ .folios button:nth-child(1){left:172px;top:351px;width:45px;height:52px;transform:rotate(16deg);font-size:13.5px}
+ .folios button:nth-child(1):hover{transform:rotate(16deg)}
+ .folios button:nth-child(2){left:286px;top:398px;width:115px;height:45px;font-size:13.2px}
+ .folios button:nth-child(3){left:487px;top:312px;width:72px;height:91px;font-size:15.5px;transform:rotate(6deg)}
+ .folios button:nth-child(3):hover{transform:rotate(6deg)}
+ .folios button:nth-child(4){left:613px;top:381px;width:123px;height:64px;transform:rotate(1deg);font-size:16px}
+ .folios button:nth-child(5){left:851px;top:327px;width:91px;height:67px;font-size:14.8px}
+ .reader-pages{left:203px;top:153px;width:709px;height:335px;grid-template-columns:322px 330px;gap:57px}
+ .reader-character.lantern-reader{left:7px;bottom:25px;}
+}
+.lantern-light{background:radial-gradient(ellipse 660px 480px at var(--lx) var(--ly),rgba(255,190,99,.10) 0%,rgba(255,198,115,.025) 17%,rgba(15,14,20,.15) 42%,rgba(6,8,15,.60) 79%,rgba(3,4,9,.92) 100%)}
+.chapter-three .landscape{filter:saturate(.86) brightness(.91) contrast(1.05)}
+.reader-art{filter:saturate(.85) brightness(.91)}
+.lantern-actor,.reader-character.lantern-reader{width:203px;height:177px}
+/* Keep an actual reading area legible while the ceiling and corners disappear. */
+.lantern-light{background:radial-gradient(ellipse 850px 560px at var(--lx) var(--ly),rgba(255,184,84,.09) 0%,rgba(255,198,115,.02) 24%,rgba(15,14,20,.16) 46%,rgba(6,8,15,.55) 78%,rgba(3,4,9,.93) 100%)}
+.reader-light{background:radial-gradient(ellipse 1190px 620px at 130px 450px,#f9c77a17 0%,transparent 49%,#0709112c 78%,#08090e9e 100%)}
+@media(min-width:651px){
+ .reader-pages{height:321px}
+ .folios button:nth-child(1){font-size:13.2px;left:170px}
+}
+
+/* Revised weathered chapter composition, camera holds, and hand-held books. */
+#camera>.landscape{filter:saturate(.76) sepia(.12) brightness(.91) contrast(.98)}
+.chapter-two .landscape{filter:saturate(.88) sepia(.06)}
+.hatch-lid{position:absolute;left:607px;top:573px;width:145px;height:40px;object-fit:fill;transform-origin:50% 0;z-index:1;clip-path:polygon(8% 0,92% 0,100% 100%,0 100%);filter:brightness(.80) saturate(.65);pointer-events:none}
+.action-actor{position:absolute;z-index:3;width:203px;height:177px;pointer-events:none;opacity:0;background:url('assets/actor/action-cels.webp') calc(var(--cel,0)*100% / 5) 0 / 600% 100% no-repeat;filter:sepia(.13) saturate(.79) drop-shadow(4px 3px 2px #211b1166)}
+.lantern-actor.reading-pose{background-image:url('assets/actor/book-cels.webp')}
+.chapter-three .landscape{filter:saturate(.80) brightness(.96) contrast(.94)}
+.lantern-light{background:radial-gradient(ellipse 880px 610px at var(--lx) var(--ly),#ffc67622 0%,#f4c48b10 23%,#261e2714 49%,#17151d56 82%,#101117a8 100%)}
+.reader-light{background:radial-gradient(ellipse 900px 610px at 100px 500px,#f7c58211 0%,transparent 60%,#1d191839 100%)}
+@media(min-width:651px){
+ .about{left:534px;top:777px;width:320px;height:250px;padding:8px 17px;gap:10px}
+ .about h2{font-size:32px}
+ .about-role{font-size:18px}
+ .about .about-intro{font-size:15px;line-height:1.4}
+ .about .about-education{font-size:15px}
+ .about .about-specialties{font-size:13px}
+ .achievement h2{left:385px;top:36px;width:420px;font-size:30px;color:#ead9b4;text-shadow:0 2px 2px #251b13}
+ .achievement .inscriptions>div{top:232px;height:135px}
+ .achievement .inscriptions>div:nth-child(1){left:196px;top:230px;width:99px}
+ .achievement .inscriptions>div:nth-child(2){left:394px;top:255px;width:88px}
+ .achievement .inscriptions>div:nth-child(3){left:585px;top:244px;width:92px}
+ .achievement .inscriptions>div:nth-child(4){left:786px;top:263px;width:79px}
+ .achievement .inscriptions dt{font-size:25px}
+ .achievement .inscriptions .metric-label{font-size:12px}
+ .achievement .inscriptions .metric-detail{font-size:9.8px}
+ .reader-pages{left:164px;top:95px;width:708px;height:458px;grid-template-columns:320px 326px;gap:62px}
+ .reader-page{padding:12px 11px;font-size:16px}
+ .reader-page h2{font-size:25px}
+}
+@media(min-width:651px){
+ .achievement h2{top:91px;left:325px;width:418px;font-size:29px;text-shadow:1px 2px 3px #2c2119,0 0 7px #251e13}
+ .case-section h2{left:280px;top:100px;width:460px;font-size:31px;color:#e9d1a7;text-shadow:1px 2px 4px #211910}
+ .folios button{top:323px!important;width:90px!important;height:113px!important;transform:none!important;background:transparent;display:flex;align-items:flex-end;justify-content:center;padding:0 0 8px!important}
+ .folios button:nth-child(1){left:149px}
+ .folios button:nth-child(2){left:315px}
+ .folios button:nth-child(3){left:471px}
+ .folios button:nth-child(4){left:635px}
+ .folios button:nth-child(5){left:789px}
+ .folios button span{display:block;width:66px;font-size:10px;line-height:1.1;color:#2b1b0f;font-weight:600;white-space:nowrap;text-shadow:0 0 1px #e5c49e}
+ .folios button:hover,.folios button:focus-visible{background:#f0c18b19;box-shadow:inset 0 0 0 1px #d5b58588}
+}
+.lantern-actor::before{width:36%;left:32%;height:6px;background:#201b1569;filter:blur(2px)}
+.lantern-actor{filter:sepia(.23) saturate(.82) contrast(.98) brightness(.95) drop-shadow(3px 3px 1px #211a1455)}
+
+/* The courtyard is a genuine panoramic painting, not a vertically cropped
+   3:2 image. All four inscription panels retain physical world coordinates. */
+.chapter-two{width:1590px;height:683px}
+.stage.chapter-view{background:#272622}
+.hatch-lid{left:861px;top:545px;width:151px;height:41px}
+@media(min-width:651px){
+ .achievement{width:1590px;height:683px}
+ .achievement h2{left:535px;top:76px;width:520px;font-size:32px;text-shadow:0 2px 3px #1f1c19,0 0 8px #28221e}
+ .achievement .inscriptions>div{display:grid;grid-template-rows:1fr 1fr 1fr;align-content:stretch;align-items:center;justify-items:center;gap:0;padding:8px 3px;min-height:0}
+ .achievement .inscriptions>div:nth-child(1){left:470px;top:216px;width:107px;height:178px}
+ .achievement .inscriptions>div:nth-child(2){left:663px;top:242px;width:93px;height:153px}
+ .achievement .inscriptions>div:nth-child(3){left:845px;top:230px;width:99px;height:165px;grid-template-rows:1fr 1fr}
+ .achievement .inscriptions>div:nth-child(4){left:1033px;top:250px;width:91px;height:145px}
+ .achievement .inscriptions dt{font-size:26px;line-height:1.05;letter-spacing:-.45px}
+ .achievement .inscriptions dd{display:contents}
+ .achievement .inscriptions .metric-label{font-size:13px;line-height:1.12;max-width:100%;text-align:center;align-self:center}
+ .achievement .inscriptions .metric-detail{font-size:11px;line-height:1.15;max-width:100%;align-self:center;text-align:center}
+}
+
+.chapter-three{width:1590px;height:683px}
+.chapter-three .landscape{filter:saturate(.88) brightness(.89) contrast(.99)}
+/* Lantern illumination stays with the person; warm highlights, subdued
+   corners, never completely black. */
+.lantern-light{background:radial-gradient(ellipse 570px 399px at var(--lx) var(--ly),#ffc4772e 0%,#f2b86e0a 28%,#1c1c2a28 50%,#181a2470 100%)}
+@media(min-width:651px){
+ .case-section{width:1590px;height:683px}
+ .case-section h2{left:535px;top:65px;width:520px;font-size:34px;color:#f2d8a7;text-shadow:0 2px 4px #221914}
+ .folios button{position:absolute!important;display:block!important;top:var(--book-y)!important;left:var(--book-x)!important;width:var(--book-w)!important;height:var(--book-h)!important;padding:0!important;transform:none!important;border:0;pointer-events:auto}
+ .folios button:nth-child(1){--book-x:380px;--book-y:379px;--book-w:151px;--book-h:87px;--tag-x:64px;--tag-y:61px;--tag-w:80px}
+ .folios button:nth-child(2){--book-x:560px;--book-y:317px;--book-w:102px;--book-h:122px;--tag-x:30px;--tag-y:90px;--tag-w:70px}
+ .folios button:nth-child(3){--book-x:724px;--book-y:374px;--book-w:132px;--book-h:113px;--tag-x:21px;--tag-y:87px;--tag-w:78px}
+ .folios button:nth-child(4){--book-x:922px;--book-y:361px;--book-w:159px;--book-h:92px;--tag-x:36px;--tag-y:65px;--tag-w:80px}
+ .folios button:nth-child(5){--book-x:1145px;--book-y:400px;--book-w:118px;--book-h:85px;--tag-x:7px;--tag-y:60px;--tag-w:80px}
+ .folios button span{position:absolute;left:var(--tag-x);top:var(--tag-y);width:var(--tag-w);font-size:12px;font-weight:600;line-height:1.05;color:#392514;white-space:nowrap;text-shadow:0 1px 0 #e1c18b}
+ .folios button:hover,.folios button:focus-visible{background:#deb47710;box-shadow:none;outline:1px solid #e4c897a0;outline-offset:2px}
+}
+@media(min-width:651px){
+ .folios button span{transform:translateY(6px)}
+ .folios button:nth-child(5){--tag-x:5px}
+ /* Keep the shorter third inscription visually related to the other three,
+    giving the label its own centered reading area. */
+ .achievement .inscriptions>div:nth-child(3){grid-template-rows:46% 54%}
+}
+/* The painted actor is physically in front of the shelf labels, not cut out
+   behind them, while labels remain direct click targets. */
+.chapter-three .case-section{z-index:4}
+.lantern-actor{filter:sepia(.42) saturate(.96) contrast(1.12) brightness(.89) drop-shadow(3px 3px 1px #211a1455)}
+
+/* One painted world: dimensions and inscription bounds are surveyed from the
+   two new miniature backgrounds. All lettering stays inside its own plaque. */
+.chapter-two,.chapter-three{width:1366px;height:683px}
+.chapter-two .landscape,.chapter-three .landscape{filter:none}
+.chapter-three .landscape{filter:brightness(.76) saturate(.82)}
+.cellar-opening,.hatch-lid{position:absolute;left:1203px;top:356px;width:84px;height:181px;clip-path:none;z-index:1;filter:none}
+.cellar-opening{background:#1b171a;box-shadow:inset 0 0 14px #080609;pointer-events:none}
+.hatch-lid{transform-origin:0 50%;z-index:3;backface-visibility:hidden}
+.action-actor,.lantern-actor{width:177px;height:177px;background-size:contain!important;background-position:center bottom!important;background-repeat:no-repeat!important;filter:drop-shadow(3px 2px 1px #281b1155)}
+.action-actor::before,.lantern-actor::before{content:"";position:absolute;bottom:0;left:34%;width:32%;height:5px;background:#31201455;border-radius:50%;filter:blur(2px);z-index:-1}
+.chapter-three .person{z-index:5}
+.hand-lantern{position:absolute;width:13px;height:23px;transform:translate(-50%,0);background:url('assets/actor/lantern-prop.webp') center/contain no-repeat;z-index:6;pointer-events:none;filter:drop-shadow(0 0 6px #f5b768)}
+.lantern-light{background:radial-gradient(ellipse 520px 370px at var(--lx) var(--ly),#ffd48b26 0%,#ffc97712 27%,#191d2c34 65%,#10152291 100%);z-index:3}
+@media(min-width:651px){
+  .achievement,.case-section{width:1366px;height:683px}
+  .achievement h2{left:250px;top:76px;width:640px;font-size:33px;color:#f4ddb1;text-shadow:0 2px 3px #161c22,0 0 5px #10151e}
+  .achievement .inscriptions>div:nth-child(n){display:grid;grid-template-rows:1fr 1fr 1fr;align-items:center;justify-items:center;padding:5px 6px;gap:2px}
+  .achievement .inscriptions>div:nth-child(1){left:228px;top:278px;width:167px;height:155px}
+  .achievement .inscriptions>div:nth-child(2){left:456px;top:278px;width:176px;height:155px}
+  .achievement .inscriptions>div:nth-child(3){left:685px;top:276px;width:175px;height:156px;grid-template-rows:44% 56%}
+  .achievement .inscriptions>div:nth-child(4){left:923px;top:278px;width:167px;height:155px}
+  .achievement .inscriptions dt{font-size:33px;color:#3a2117}
+  .achievement .inscriptions .metric-label{font-size:16px;color:#281b11;line-height:1.16;max-width:100%}
+  .achievement .inscriptions .metric-detail{font-size:12.5px;color:#4a2b1a;line-height:1.17;max-width:100%}
+  .case-section h2{top:24px;left:446px;width:400px;font-size:34px;letter-spacing:0;color:#f6d7a2}
+  .folios button:nth-child(1){--book-x:460px;--book-y:370px;--book-w:161px;--book-h:188px;--tag-x:27px;--tag-y:145px;--tag-w:120px;--tag-h:42px}
+  .folios button:nth-child(2){--book-x:636px;--book-y:370px;--book-w:139px;--book-h:188px;--tag-x:15px;--tag-y:145px;--tag-w:123px;--tag-h:42px}
+  .folios button:nth-child(3){--book-x:797px;--book-y:353px;--book-w:159px;--book-h:205px;--tag-x:20px;--tag-y:162px;--tag-w:122px;--tag-h:42px}
+  .folios button:nth-child(4){--book-x:966px;--book-y:370px;--book-w:145px;--book-h:188px;--tag-x:14px;--tag-y:145px;--tag-w:122px;--tag-h:42px}
+  .folios button:nth-child(5){--book-x:1101px;--book-y:370px;--book-w:206px;--book-h:188px;--tag-x:49px;--tag-y:145px;--tag-w:126px;--tag-h:42px}
+  .folios button span{height:var(--tag-h);display:flex;align-items:center;justify-content:center;transform:none;white-space:normal;text-wrap:balance;overflow-wrap:normal;word-break:normal;font-size:14px;line-height:1.12;padding:3px 5px;text-align:center;text-shadow:none;color:#2b1a10}
+  .folios button:hover,.folios button:focus-visible{outline:0;background:transparent;box-shadow:none}
+  .folios button:hover span,.folios button:focus-visible span{color:#6e2d1a;box-shadow:inset 0 0 0 1px #8d482b}
+}
+.inner-doorway{position:absolute;left:107px;top:151px;width:93px;height:169px;background:#181315;z-index:1;pointer-events:none;box-shadow:inset 0 0 12px #100d0e}
+.inner-doorway img{width:100%;height:100%;display:block;transform-origin:left center;backface-visibility:hidden}
+
+/* Door moves into its own dark opening. The cropped painting stays behind
+   the actor at all times, and is clipped by the original stone frame. */
+.cellar-doorway{position:absolute;left:1203px;top:356px;width:84px;height:181px;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 70% 90%,#2b1e18,#100e10 75%);z-index:1;perspective:290px;perspective-origin:15% 48%;pointer-events:none}
+.cellar-doorway .hatch-lid{position:absolute;inset:0;width:100%;height:100%;z-index:0;transform-origin:0 50%;object-fit:fill;backface-visibility:visible}
+.action-actor{z-index:5}
+#camera>.landscape{filter:none}
+#camera>.extra-rungs{filter:none}
+.chapter-three{width:1024px;height:683px}
+.chapter-three .landscape{filter:none}
+.lantern-light{background:radial-gradient(ellipse 360px 270px at var(--lx) var(--ly),#ffd08b20 0%,#ffc17a0e 23%,#110e1829 60%,#0c0d1880 100%)}
+.chapter-three .lantern-actor{filter:drop-shadow(3px 2px 1px #21170e77)}
+@media(min-width:651px){
+ .case-section{width:1024px;height:683px}
+ .case-section h2{left:330px;top:158px;width:400px;font-size:32px}
+ .folios button span{font-size:13px;line-height:1.05;color:#28190f}
+}
+
+/* Five actual manuscript tags attached to varied, battered volumes.
+   The hit area includes the book, while type fits exactly on the paper tag. */
+@media(min-width:651px){
+ .case-section h2{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+ .folios button:nth-child(1){--book-x:310px;--book-y:264px;--book-w:131px;--book-h:62px;--tag-x:75px;--tag-y:28px;--tag-w:47px;--tag-h:24px;--tag-r:1deg}
+ .folios button:nth-child(2){--book-x:659px;--book-y:271px;--book-w:126px;--book-h:56px;--tag-x:68px;--tag-y:23px;--tag-w:47px;--tag-h:23px;--tag-r:1deg}
+ .folios button:nth-child(3){--book-x:365px;--book-y:370px;--book-w:116px;--book-h:70px;--tag-x:32px;--tag-y:41px;--tag-w:46px;--tag-h:23px;--tag-r:1deg}
+ .folios button:nth-child(4){--book-x:640px;--book-y:370px;--book-w:109px;--book-h:62px;--tag-x:53px;--tag-y:34px;--tag-w:45px;--tag-h:23px;--tag-r:-2deg}
+ .folios button:nth-child(5){--book-x:690px;--book-y:466px;--book-w:144px;--book-h:84px;--tag-x:56px;--tag-y:45px;--tag-w:55px;--tag-h:29px;--tag-r:10deg}
+ .folios button span{font-size:9.8px;line-height:1.02;padding:1px 2px;text-shadow:none;color:#1b1009;white-space:normal;text-wrap:balance;transform:rotate(var(--tag-r));font-weight:700}
+ .folios button:nth-child(2) span,.folios button:nth-child(5) span{font-size:9px;letter-spacing:-.15px}
+ .folios button:hover span,.folios button:focus-visible span{outline:1px solid #b88842;box-shadow:0 0 4px #f2ce8b83;color:#371409}
+ .folios button:hover,.folios button:focus-visible{filter:drop-shadow(0 0 2px #d5a96766);outline:none}
+}
+@media(max-width:650px){
+ .stage>.case-section .folios button span{position:static;width:auto;height:auto;transform:none;font-size:13px}
+}
+
+/* Approved restrained Indian atmosphere, based on Version 20's layout. */
+.home h1,.about h2{color:#57281d;text-shadow:none}
+.home .links button,.home .links a{
+ background:#803d2b;color:#f9e2b7;border:1px solid #62311f;border-radius:3px;
+ box-shadow:inset 0 0 0 1px #aa76533b;
+}
+.home .links button:hover,.home .links a:hover{background:#995039;color:#fff3d8}
+.home .links button:focus-visible,.home .links a:focus-visible{outline:2px solid #f8e3ae;outline-offset:2px}
+@media(min-width:651px){
+ .achievement h2{color:#f7e4bb;text-shadow:0 2px 3px #2c211a}
+}
+/* Register the swinging door against the edited painted aperture. */
+.cellar-doorway{left:1195px;top:345px;width:84px;height:181px}
+@media(min-width:651px){
+ .achievement .inscriptions>div:nth-child(1){left:225px;top:265px}
+ .achievement .inscriptions>div:nth-child(2){left:453px;top:265px}
+ .achievement .inscriptions>div:nth-child(3){left:682px;top:263px}
+ .achievement .inscriptions>div:nth-child(4){left:916px;top:265px}
+}
+
+/* Home/About only: new hand-painted earth-pigment artwork. */
+#camera .motion-canvas{
+ transform-origin:160px 245px;transform:scale(var(--paint-scale,1));
+ filter:saturate(.68) sepia(.13) brightness(.90) contrast(.98) blur(.10px);
+}
+#camera .plaque{color:#47281d;text-shadow:none}
+#camera .home h1,#camera .about h2{color:#602b21;text-shadow:0 .25px 0 #784d3540}
+.stage:not(.chapter-view) .navigation{background:#302629ec;border-color:#916b4f;color:#f2dfb7;box-shadow:0 2px 3px #37291d55;border-radius:4px}
+@media(min-width:651px){
+ #camera .home{left:625px;top:354px;width:365px;height:164px}
+ #camera .home h1{font-size:41px}
+ #camera .home .role{font-size:18px}
+ #camera .home .description{font-size:13px;border-top:1px solid #98614362;padding-top:7px;margin-top:8px;max-width:90%}
+ #camera .about{left:493px;top:812px;width:330px;height:215px;gap:8px;padding:10px 20px;align-items:stretch;text-align:left;justify-content:center}
+ #camera .about h2{text-align:center;font-size:33px}
+ #camera .about-role{text-align:center;font-size:17px;padding-bottom:7px;border-bottom:1px solid #92674a72}
+ #camera .about .about-intro{font-size:15.2px;max-width:100%;text-wrap:pretty;line-height:1.3;width:100%}
+ #camera .about .about-education{font-size:15px;padding-top:7px;text-align:left;width:100%;border-color:#92674a72}
+ #camera .about .about-specialties{font-size:12.8px;text-align:left;width:100%}
+}
+
+/* A shared pigment treatment: no separate figure resizing or hard digital
+   highlights. The artwork still keeps its brush marks and fine linework. */
+#camera>.landscape {filter:saturate(.89) contrast(.96) blur(.27px)}
+#camera .motion-canvas{
+ transform:none;
+ filter:sepia(.29) hue-rotate(-12deg) saturate(.82) brightness(.81) contrast(1.05) blur(.55px);
+}
+
+/* Sharpen the existing figure without creating a different animation. */
+#camera .motion-canvas{filter:sepia(.29) hue-rotate(-12deg) saturate(.82) brightness(.81) contrast(1.05) blur(.13px)}
+/* The courtyard shares the same pigment palette and the actor's grading. */
+#achievementCamera .motion-canvas,#achievementCamera .action-actor{
+ filter:sepia(.29) hue-rotate(-12deg) saturate(.82) brightness(.81) contrast(1.05) blur(.13px);
+}
+#achievementCamera .action-actor{width:214px;height:214px}
+.stage.courtyard-view .navigation{background:#302629ec;border-color:#916b4f;color:#f2dfb7;box-shadow:0 2px 3px #37291d55;border-radius:4px}
+#achievementCamera .landscape{filter:saturate(.89) contrast(.96)}
+#achievementCamera .cellar-doorway{left:1178px;top:393px;width:96px;height:190px}
+#achievementCamera .hatch-lid{background:url('assets/achievements.webp') -1178px -393px / 1366px 683px no-repeat;filter:saturate(.89) contrast(.96)}
+@media(min-width:651px){
+ #achievementCamera .achievement h2{left:365px;top:126px;width:636px;font-size:39px;line-height:1.1;letter-spacing:0;color:#52291f;text-shadow:none;display:flex;align-items:center;justify-content:center;gap:16px;white-space:nowrap}
+ #achievementCamera .achievement h2::before,#achievementCamera .achievement h2::after{content:"";width:57px;height:1px;background:#69382b;opacity:.8}
+ #achievementCamera .achievement .inscriptions>div:nth-child(n){top:341px;width:164px;height:135px;grid-template-rows:41px 48px 32px;gap:2px;padding:4px 4px}
+ #achievementCamera .achievement .inscriptions>div:nth-child(1){left:219px}
+ #achievementCamera .achievement .inscriptions>div:nth-child(2){left:449px}
+ #achievementCamera .achievement .inscriptions>div:nth-child(3){left:668px;grid-template-rows:41px 66px}
+ #achievementCamera .achievement .inscriptions>div:nth-child(4){left:900px}
+ #achievementCamera .achievement .inscriptions dt{font-size:38px;color:#52291f;letter-spacing:-.4px}
+ #achievementCamera .achievement .inscriptions .metric-label{font-size:18px;font-weight:600;color:#44261d;line-height:1.12;text-wrap:balance}
+ #achievementCamera .achievement .inscriptions .metric-detail{font-size:12px;color:#70422d}
+}
+
+/* Fit the entire courtyard to taller displays; keep figures and lettering
+   at their original aspect ratio. Wide screens retain the 2:1 painting. */
+#achievementCamera .motion-canvas{transform-origin:160px 245px;transform:scaleY(var(--court-correction,1))}
+#achievementCamera .action-actor{transform-origin:50% 100%;scale:1 var(--court-correction,1)}
+@media(min-width:651px){
+ #achievementCamera .achievement h2{transform:scaleY(var(--court-correction,1));transform-origin:center}
+ #achievementCamera .achievement .inscriptions>div{transform:scaleY(var(--court-correction,1));transform-origin:center}
+}
+
+/* Sutala: the approved close, low-beamed cellar. Artwork is the interface;
+   old records only acquire labels on hover or keyboard focus. */
+#caseCamera{width:1366px;height:657px}
+#caseCamera>.landscape{filter:none}
+#caseCamera .lantern-actor{
+ width:338px;height:338px;transform-origin:50% 100%;
+ scale:none;
+ filter:sepia(.69) hue-rotate(-13deg) saturate(.98) brightness(.74) contrast(1.09) drop-shadow(2px 2px 1px #301b1266);
+}
+#caseCamera .lantern-light{
+ background:radial-gradient(ellipse 185px 220px at var(--lx) var(--ly),#ffc47739 0%,#df9b4d14 42%,transparent 100%);
+}
+#caseCamera::after{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:7;
+ background:url('assets/archive.webp') center / 100% 100% no-repeat;
+ clip-path:polygon(0 0,100% 0,100% 21%,94% 24%,7% 21%,4.3% 21%,4.3% 100%,0 100%);
+}
+.stage.cellar-view .navigation{background:#30221ded;border-color:#78533b;color:#f2dfb7;box-shadow:0 2px 3px #37291d55;border-radius:4px}
+@media(min-width:651px){
+ #caseCamera .case-section{width:1366px;height:657px}
+ #caseCamera .case-section h2{clip-path:none;overflow:visible;left:561px;top:199px;width:360px;height:auto;font-size:32px;color:#54270f;text-shadow:none;font-weight:700;letter-spacing:0;transform:scaleY(var(--court-correction,1));transform-origin:center}
+ #caseCamera .folios button:nth-child(1){--book-x:402px;--book-y:360px;--book-w:67px;--book-h:113px}
+ #caseCamera .folios button:nth-child(2){--book-x:677px;--book-y:357px;--book-w:75px;--book-h:39px}
+ #caseCamera .folios button:nth-child(3){--book-x:729px;--book-y:470px;--book-w:110px;--book-h:40px}
+ #caseCamera .folios button:nth-child(4){--book-x:801px;--book-y:509px;--book-w:92px;--book-h:57px}
+ #caseCamera .folios button:nth-child(5){--book-x:850px;--book-y:431px;--book-w:88px;--book-h:55px}
+ #caseCamera .folios button{background:transparent;box-shadow:none;filter:none;outline:none}
+ #caseCamera .folios button:hover,#caseCamera .folios button:focus-visible{background:#f0d7a009;box-shadow:none;filter:none;outline:1px solid #e6bf7b88;outline-offset:2px;border-radius:3px}
+ #caseCamera .folios button span{
+  position:absolute;left:50%;top:0;width:max-content;height:auto;
+  padding:6px 10px;transform:translate(-50%,calc(-100% - 9px)) scaleY(var(--court-correction,1));transform-origin:bottom;
+  font-size:13px;line-height:1.1;font-weight:700;letter-spacing:0;
+  background:#d9b37b;color:#3e2213;border:1px solid #986335;border-radius:4px;
+  box-shadow:0 2px 6px #28160f77;text-shadow:none;white-space:nowrap;
+  opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s,visibility .15s;
+ }
+ #caseCamera .folios button:hover span,#caseCamera .folios button:focus-visible span{opacity:1;visibility:visible;outline:none;color:#3e2213}
+ #caseCamera .folios button span::after{content:"";position:absolute;left:calc(50% - 5px);bottom:-6px;width:10px;height:10px;background:#d9b37b;transform:rotate(45deg);border-right:1px solid #986335;border-bottom:1px solid #986335}
+ #caseCamera .case-section.approaching .folios button{pointer-events:none}
+}
+@media(max-width:650px){
+ #caseCamera .lantern-actor{width:300px;height:300px}
+}
+
+/* Sutala's dormant murtis — same painted world and original scroll movement. */
+#caseCamera{height:683px}
+#caseCamera .lantern-actor{width:300px;height:300px}
+#caseCamera::after{clip-path:polygon(0 0,100% 0,100% 17.5%,84% 18.9%,54% 19.1%,22% 17.5%,0 17.5%)}
+#caseCamera .case-section{z-index:8}
+.stage.cellar-view .guide{background:transparent;box-shadow:none;border:0;text-shadow:1px 2px 2px #20120d;font-style:italic}
+@media(min-width:651px){
+ #caseCamera .case-section{height:683px}
+ #caseCamera .case-section h2{left:483px;top:65px;width:400px;font-size:42px;color:#522815}
+ #caseCamera .folios button:nth-child(1){--book-x:154px;--book-y:215px;--book-w:278px;--book-h:326px}
+ #caseCamera .folios button:nth-child(2){--book-x:440px;--book-y:159px;--book-w:204px;--book-h:365px}
+ #caseCamera .folios button:nth-child(3){--book-x:652px;--book-y:233px;--book-w:175px;--book-h:294px}
+ #caseCamera .folios button:nth-child(4){--book-x:845px;--book-y:224px;--book-w:160px;--book-h:291px}
+ #caseCamera .folios button:nth-child(5){--book-x:1021px;--book-y:155px;--book-w:255px;--book-h:371px}
+ #caseCamera .folios button span{top:100%;transform:translate(-50%,6px) scaleY(var(--court-correction,1));transform-origin:top;font-size:15px;z-index:3}
+ #caseCamera .folios button span::after{bottom:auto;top:-6px;transform:rotate(225deg)}
+ #caseCamera .folios button:hover{outline:none;background:transparent}
+ #caseCamera .folios button:focus-visible{outline:1px dashed #e6bf7b88;background:transparent}
+}
+
+/* The camera closes in on the same painting, never a separate book screen. */
+#murtiReader{inset:0;position:fixed;border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;overflow:hidden;background:#372218;color:#2f1b0e;isolation:isolate}
+#murtiReader::backdrop{background:#2e1c14}
+#murtiReader[open]{animation:murti-reveal .55s ease both}
+@keyframes murti-reveal{from{opacity:.2}to{opacity:1}}
+.murti-scene,.murti-vignette{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.murti-scene{background:#54331e}
+.murti-shot{position:absolute;width:1366px;height:683px;left:0;top:0;transform-origin:top left;will-change:transform}
+.murti-scene-art{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+.murti-eyes,.murti-mouth{opacity:0;transition:opacity .65s ease}
+#murtiReader.awake .murti-eyes{opacity:1}
+#murtiReader.speaking .murti-mouth{animation:murti-speak .46s steps(2,end) infinite}
+@keyframes murti-speak{0%,100%{opacity:0}50%{opacity:1}}
+.murti-vignette{background:radial-gradient(ellipse at 40% 48%,transparent 37%,#2a180e77 100%),linear-gradient(90deg,transparent 34%,#37221940 53%,#372219cc)}
+.murti-witness{position:absolute;left:-4%;bottom:-9%;width:36%;height:77%;object-fit:contain;object-position:center bottom;filter:sepia(.69) saturate(.98) brightness(.74) contrast(1.09) drop-shadow(5px 3px 2px #21150e77);pointer-events:none}
+.speech-cloud{position:absolute;z-index:4;top:5%;left:35%;width:64%;height:88%;display:grid;place-items:center;opacity:0;transform:translateX(-12px);transition:opacity .5s .35s,transform .6s .35s}
+#murtiReader.awake .speech-cloud{opacity:1;transform:translateX(0)}
+.cloud-art{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}
+.cloud-content{position:absolute;left:17%;right:9%;top:16%;bottom:15%;overflow:auto;overscroll-behavior:contain;padding:2px 12px 6px 0;scrollbar-width:thin;scrollbar-color:#9b7146 #c7a57738;line-height:1.48;font-size:clamp(16px,1.22vw,24px);color:#382314}
+.cloud-content h2{font-size:clamp(25px,2.25vw,42px);line-height:1.12;margin:0 0 7px;color:#492713}
+.cloud-content .cloud-client{margin:5px 0 14px;font-style:italic;color:#6a3b22;font-size:.88em;padding-bottom:8px;border-bottom:1px solid #8f644747}
+.cloud-content h3{font-size:1.13em;line-height:1.2;margin:15px 0 5px;color:#69391d}
+.cloud-content p{margin:0 0 8px}
+.cloud-content ul{padding-left:1.15em;margin:0 0 8px}
+.cloud-content li{margin:0 0 4px}
+.murti-controls{position:absolute;z-index:9;right:4%;bottom:3.5%;display:flex;gap:12px}
+.murti-controls button{color:#f6dfb1;background:#30221de8;border:1px solid #a77c51;border-radius:3px;padding:10px 16px;font-size:16px}
+.murti-controls button:hover{background:#63402a}
+#murtiReader .border{z-index:11}
+@media(max-width:650px){
+ .murti-vignette{background:linear-gradient(180deg,transparent 22%,#34201545 40%,#342015b0 80%)}
+ .murti-witness{left:-18%;bottom:46%;width:55%;height:40%}
+ .speech-cloud{top:34%;left:1%;width:98%;height:58%}
+ .cloud-content{left:16%;right:9%;top:14%;bottom:13%;font-size:16px;line-height:1.36;padding-right:5px}
+ .cloud-content h2{font-size:23px}
+ .murti-controls{right:5%;left:5%;bottom:2.5%;justify-content:space-between;gap:7px}
+ .murti-controls button{font-size:14px;padding:9px 12px}
+}
+@media(prefers-reduced-motion:reduce){
+ #murtiReader[open]{animation:none}
+ #murtiReader .murti-eyes,#murtiReader .murti-mouth,#murtiReader .speech-cloud{transition:none;animation:none}
+ #murtiReader.speaking .murti-mouth{opacity:1;animation:none}
+}
+/* Keep text inside the irregular painted cloud, including its lobed corners. */
+.cloud-content{left:21%;right:13%;top:22%;bottom:21%;padding-right:10px}
+@media(max-width:650px){.cloud-content{left:21%;right:13%;top:21%;bottom:19%;padding-right:5px}}
+.murti-shot{mask-image:linear-gradient(to right,#0000,#000 1.5%,#000 95%,#0000)}
+.murti-witness{opacity:0;bottom:0;transition:opacity .5s}
+#murtiReader.awake .murti-witness{opacity:1}
+@media(max-width:650px){.murti-witness{bottom:46%}}
+
+
+/* Extended subterranean journey: authentic painted plates, fixed world scale. */
+#journey{height:2077.5vh}
+#caseCamera,.murti-shot{width:3980px;height:683px}
+.corridor-art{position:absolute;left:0;top:0;width:3980px;height:683px;overflow:hidden;pointer-events:none;background:#6d4127}
+.corridor-tile{position:absolute;top:0;height:683px;background-size:1366px 683px;background-repeat:no-repeat;pointer-events:none}
+.entry-plate{background-image:url('assets/corridor-entry.webp')}
+.shrine-plate{background-image:url('assets/archive.webp')}
+#caseCamera::after{content:none}
+#caseCamera .case-section{width:3980px;height:683px}
+#caseCamera .case-section h2{left:505px;top:50px;width:330px;font-size:38px}
+#caseCamera .lantern-actor{width:300px;height:300px}
+#caseCamera .folios button{position:absolute;left:var(--book-x);top:var(--book-y);width:var(--book-w);height:var(--book-h)}
+#caseCamera .folios button[aria-hidden=true]{pointer-events:none;visibility:hidden}
+#caseCamera .folios button span{top:100%;left:50%;transform:translate(-50%,6px) scaleY(var(--court-correction,1));font-size:15px}
+#caseCamera .folios button:hover,#caseCamera .folios button:focus-visible{background:transparent}
+.murti-shot .murti-eyes,.murti-shot .murti-mouth{width:1366px;height:683px;right:auto}
+#caseCamera .stair-roof{position:absolute;top:0;left:0;width:835px;height:683px;background:url('assets/corridor-entry.webp') 0 0 / 1366px 683px;pointer-events:none;z-index:7;clip-path:polygon(0 0,835px 0,835px 135px,575px 135px,575px 250px,527px 250px,518px 199px,491px 164px,451px 145px,412px 137px,330px 137px,282px 153px,244px 184px,215px 241px,0 241px)}
+#caseCamera .ground-shadow{position:absolute;z-index:2;width:50px;height:11px;border-radius:50%;background:#24160d65;filter:blur(3px);transform:translate(-50%,-50%);pointer-events:none}
+@media(max-width:650px){
+ #caseCamera .case-section{width:3980px;height:683px;inset:0;background:transparent;border:0;padding:0;box-shadow:none}
+ #caseCamera .case-section h2{top:60px;left:505px;font-size:30px;clip-path:none;height:auto;width:330px;color:#4b2517;text-shadow:none}
+ #caseCamera .folios{position:absolute;inset:0;display:block}
+ #caseCamera .folios button{background:transparent;border:0;min-height:0;box-shadow:none;filter:none}
+ #caseCamera .folios button span{position:absolute;display:block;opacity:0;visibility:hidden;letter-spacing:0;width:max-content;height:auto;padding:6px 10px;background:#d9b37b;color:#3e2213;transform:translate(-50%,6px);font-size:15px}
+ #caseCamera .folios button:focus-visible span,#caseCamera .folios button:hover span{opacity:1;visibility:visible}
+}
+
+#murtiReader.recorded.speaking .murti-mouth{animation:none;transition:opacity 65ms linear}
+
+/* Sutala: a single warm lantern illuminates the same paint that contains
+   the figure, niches, floor and roof. No separately lit background. */
+#caseCamera .corridor-art{filter:saturate(.91) contrast(1.035)}
+#caseCamera .lantern-actor{
+ width:400px;height:380px;transform-origin:0 0;
+ background:none!important;
+ filter:sepia(.30) saturate(1.14) hue-rotate(-11deg) brightness(.78) contrast(1.075);
+ z-index:5;
+}
+#caseCamera .lantern-actor::before{content:none}
+#caseCamera .cellar-canvas{display:block;width:400px;height:380px;pointer-events:none}
+#caseCamera .ground-shadow{width:65px;height:12px;background:#160c06;filter:blur(5px)}
+#caseCamera .cellar-shoe-shadow{position:absolute;z-index:4;width:23px;height:5px;background:#170a05;border-radius:50%;filter:blur(1.1px);pointer-events:none}
+#caseCamera .lantern-light{
+ z-index:9;inset:0;opacity:var(--flicker);
+ background:
+ radial-gradient(ellipse 365px 565px at var(--lx) var(--ly),
+  rgba(255,174,76,.16) 0%,rgba(229,144,62,.095) 25%,rgba(37,18,13,.07) 46%,
+  rgba(20,12,13,.52) 71%,rgba(12,8,11,.91) 91%,rgba(9,7,10,.985) 100%);
+}
+#caseCamera .case-section{z-index:8}
+#caseCamera .folios button span{color:#f1d9af;background:#3a2419eb;border-color:#a87b49}
+#caseCamera .folios button span::after{background:#3a2419eb}
+#caseCamera .folios button:hover span,#caseCamera .folios button:focus-visible span{color:#f1d9af}
+.murti-vignette{
+ background:radial-gradient(ellipse 52% 65% at 20% 66%,#f4a3510c 0%,#2d160e17 45%,#160c0b9e 77%,#0c0809ef 100%);
+}
+.murti-witness{filter:sepia(.32) saturate(1.10) hue-rotate(-11deg) brightness(.72) contrast(1.10) drop-shadow(3px 3px 2px #1b0c0888)}
+@media(max-width:650px){
+ .murti-vignette{background:radial-gradient(ellipse 88% 45% at 26% 40%,#f2a35112,#2a160d45 65%,#0c0809dd 100%)}
+}
+
+/* Courtyard inscriptions belong to the painted wall, behind both actor layers.
+   Their geometry, typography and position are deliberately untouched. */
+#achievementCamera #achievementPanel{z-index:3}
+#achievementCamera > .person,#achievementCamera > .action-actor{z-index:5}
+
+/* Mineral-pigment inscription on the plaster between the staircase and
+   the first alcove. Behind the actor and beneath the moving lantern shade. */
+#caseCamera .cellar-inscription{
+ position:absolute;z-index:3;pointer-events:none;
+ left:610px;top:273px;width:220px;margin:0;
+ display:flex;flex-direction:column;align-items:center;gap:5px;
+ font-family:Georgia,'Times New Roman',serif;
+ text-transform:uppercase;text-align:center;white-space:nowrap;
+ color:#4d2819;opacity:.92;
+ text-shadow:0 -0.6px 0 #2d170d55,0 1px 0 #d8a36b99;
+}
+#caseCamera .cellar-inscription span{
+ font-size:15px;font-weight:500;line-height:1.1;letter-spacing:2.8px;
+}
+#caseCamera .cellar-inscription strong{
+ font-size:24px;font-weight:600;line-height:1.12;letter-spacing:.9px;
+}
+
+/* TALATALA — appended after the existing corridor, maintaining its scroll
+   distance per world unit. All moving pieces are independent of the plate. */
+#journey{height:2882.5vh}
+.stage.talatala-view{background:#09070a}
+.lift-camera{visibility:hidden;background:#1a0d09}
+#liftShaftCamera{width:1366px;height:2049px}
+#talatalaCamera{width:1214px;height:683px}
+#talatalaCamera>.landscape,#liftShaftCamera>.landscape{filter:saturate(.92) contrast(1.015)}
+.lift-camera .lantern-actor{
+ position:absolute;width:400px;height:380px;transform-origin:0 0;z-index:5;pointer-events:none;
+ background:none!important;filter:sepia(.30) saturate(1.14) hue-rotate(-11deg) brightness(.78) contrast(1.075);
+}
+.lift-camera .lantern-actor::before{content:none}
+.lift-camera .cellar-canvas{display:block;width:400px;height:380px;pointer-events:none}
+.lift-camera .lantern-light{
+ position:absolute;inset:0;z-index:9;pointer-events:none;opacity:var(--flicker,1);
+ background:radial-gradient(ellipse 490px 435px at var(--lx) var(--ly),#ffba711c 0%,#e5903e07 20%,#25120d26 45%,#140c0da1 72%,#0c080be8 93%,#09070afc 100%);
+}
+#liftShaftCamera .lantern-light{background:radial-gradient(ellipse 320px 360px at var(--lx) var(--ly),#ffbc771c 0%,#e5903e05 20%,#25120d24 43%,#140c0da9 70%,#09070afc 100%)}
+/* The end plate contains only stone and dirt. The old baked pulley is absent. */
+.corridor-lift-entry{position:absolute;left:3260px;top:0;width:720px;height:683px;background:url('assets/lift-entry.webp') center/100% 100% no-repeat;mask-image:linear-gradient(90deg,transparent 0,#000 100px);pointer-events:none}
+.lift-mechanism{position:absolute;inset:0;z-index:3;pointer-events:none;display:none}
+.lift-deck{position:absolute;z-index:2;left:calc(var(--deck-x) - var(--deck-w)/2);top:calc(var(--deck-y) - 18px);width:var(--deck-w);height:43px;background:url('assets/lift-deck.webp') center/100% 100% no-repeat;filter:saturate(.72) brightness(.76) contrast(1.12) drop-shadow(0 3px 2px #100804aa)}
+.lift-rope{position:absolute;z-index:3;top:var(--rope-top);height:var(--rope-height);width:6px;transform:translateX(-50%);border-radius:2px;
+ background:linear-gradient(90deg,#1f0e08a0,transparent 24%,#c9a87844 46%,#291a0f66 88%),repeating-linear-gradient(151deg,#5b3f25 0px,#947044 2px,#ad8656 3px,#79532e 4.5px,#4d331d 6px);
+ background-position:center,var(--rope-offset) var(--rope-offset);box-shadow:1px 0 1px #100703a0}
+.rope-left,.knot-left{left:calc(var(--deck-x) - var(--deck-w)/2 + 12px)}
+.rope-right,.knot-right{left:calc(var(--deck-x) + var(--deck-w)/2 - 12px)}
+.lift-knot{position:absolute;z-index:4;top:calc(var(--deck-y) - 8px);width:11px;height:16px;transform:translateX(-50%);border-radius:36%;background:repeating-linear-gradient(12deg,#53361e 0px,#957047 2px,#75512e 4px,#3c2615 6px);box-shadow:0 1px 2px #211209}
+.lift-wheel{position:absolute;z-index:4;width:44px;height:44px;top:calc(var(--rope-top) - 22px);background:url('assets/lift-wheel.webp') center/contain no-repeat;transform:rotate(var(--rotation));filter:saturate(.75) brightness(.84) drop-shadow(1px 2px 1px #140903aa)}
+.wheel-left{left:calc(var(--deck-x) - var(--deck-w)/2 + 12px - 44px)}
+.wheel-right{left:calc(var(--deck-x) + var(--deck-w)/2 - 12px - 44px)}
+.lift-winch-beam{position:absolute;z-index:1;width:calc(var(--deck-w) + 18px);height:12px;top:calc(var(--rope-top) - 6px);left:calc(var(--deck-x) - var(--deck-w)/2 - 33px);background:#51301a url('assets/lift-deck.webp') center/cover;box-shadow:1px 3px 2px #170b06;border-radius:2px;filter:brightness(.7)}
+.lift-sole{position:absolute;z-index:4;width:22px;height:5px;border-radius:50%;transform:translate(-50%,-50%);background:#190d08;filter:blur(1.1px);pointer-events:none}
+#talatalaCamera .talatala-roof{position:absolute;inset:0;z-index:7;pointer-events:none;background:url('assets/talatala.webp') 0 0/1214px 683px;clip-path:polygon(0 0,237px 0,237px 48px,228px 62px,225px 89px,207px 90px,207px 49px,81px 47px,71px 75px,53px 90px,0 90px)}
+/* The title and body are one inscription aligned on the uninterrupted plaster. */
+.leadership-inscription{position:absolute;left:565px;top:204px;width:310px;z-index:3;text-align:center;font-family:Georgia,'Times New Roman',serif;color:#4d2919;mix-blend-mode:multiply;opacity:.94;text-shadow:0 .35px #8a583b66}
+.leadership-inscription h2{font-size:34px;font-weight:500;line-height:1.06;letter-spacing:.1px;margin:0 0 15px}
+.leadership-inscription ul{padding:0;margin:0;list-style:none;font-size:21px;line-height:1.4;letter-spacing:.05px}
+@media(max-width:650px){.leadership-inscription{left:586px;width:267px;top:204px}.leadership-inscription h2{font-size:31px;margin-bottom:13px}.leadership-inscription ul{font-size:19px}}
+
+/* The deck's rear guide shoes slide in the two timber grooves baked into
+   the rock shaft at their fixed world coordinates, without a screen overlay. */
+.lift-guide-shoe{position:absolute;z-index:1;top:calc(var(--deck-y) - 11px);width:28px;height:16px;border-radius:2px 2px 1px 1px;background:#4c3020 url('assets/lift-deck.webp') 12% 81%/160px 49px no-repeat;box-shadow:inset 0 1px 1px #bf986b55,0 2px 2px #130a06aa;filter:brightness(.67) saturate(.73)}
+.guide-shoe-left{left:calc(var(--deck-x) - var(--deck-w)/2 - 21px)}
+.guide-shoe-right{left:calc(var(--deck-x) + var(--deck-w)/2 - 7px)}
+
+/* MAHATALA — an anchored bridge over a chasm, then the reservoir.
+   All type and figures are in the world, under the same lantern light. */
+#journey{height:3698vh}
+#bridgeCamera,#mahatalaCamera{width:1214px;height:683px}
+#bridgeCamera>.landscape,#mahatalaCamera>.landscape,#bridgeFlex{filter:saturate(.89) contrast(1.025)}
+.bridge-flex{position:absolute;inset:0;z-index:1;width:1214px;height:683px;opacity:0;pointer-events:none}
+#bridgeCamera .lantern-light{background:radial-gradient(ellipse 345px 330px at var(--lx) var(--ly),#ffb76512 0%,#d7944208 17%,#24120e35 44%,#110b0eaf 72%,#09070af3 100%)}
+#mahatalaCamera .lantern-light{background:radial-gradient(ellipse 465px 390px at var(--lx) var(--ly),#ffbf761c 0%,#e5a05b08 24%,#25120d22 47%,#140c0da4 76%,#09070af8 100%)}
+#bridgeCamera .lantern-actor,#mahatalaCamera .lantern-actor{filter:sepia(.26) saturate(.99) hue-rotate(-8deg) brightness(.77) contrast(1.08)}
+.bridge-posts,.mahatala-post{position:absolute;inset:0;z-index:7;pointer-events:none}
+.bridge-posts{background:url('assets/mahatala-bridge.webp') 0 0/1214px 683px;clip-path:polygon(88px 348px,119px 348px,122px 496px,113px 506px,87px 505px,84px 491px)}
+.mahatala-post{background:url('assets/mahatala.webp') 0 0/1214px 683px;clip-path:polygon(25px 398px,51px 396px,55px 550px,24px 550px)}
+.skills-inscription{position:absolute;left:448px;top:220px;width:415px;z-index:3;text-align:center;font-family:Georgia,'Times New Roman',serif;color:#472619;mix-blend-mode:multiply;opacity:.95;text-shadow:0 .35px #92674666}
+.skills-inscription h2{font-size:37px;font-weight:500;line-height:1.07;margin:0 0 19px}
+.skills-inscription ul{font-size:22px;line-height:1.48;list-style:none;padding:0;margin:0}
+#waterReflection{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:var(--water-light,.85);clip-path:polygon(0 94%,21% 88%,45% 85%,54% 84%,61% 88%,69% 88%,72% 84%,100% 83%,100% 100%,0 100%);background:radial-gradient(ellipse 53px 127px at var(--wx,520px) 585px,#be813d38,transparent 80%);mix-blend-mode:screen}
+@media(max-width:650px){.skills-inscription{font-size:inherit;left:448px;width:415px}.skills-inscription h2{font-size:38px}.skills-inscription ul{font-size:24px}}
+/* Reserve the entire lower wall for the full-body character silhouette. */
+.skills-inscription{top:190px}
+.skills-inscription h2{font-size:34px;margin-bottom:10px}
+.skills-inscription ul{font-size:20px;line-height:1.30}
+@media(max-width:650px){.skills-inscription h2{font-size:34px}.skills-inscription ul{font-size:21px;line-height:1.28}}
+
+/* A continuous underground reservoir photographed from three angles.
+   Carry the lantern falloff down to the water rather than hiding the
+   shoreline in a solid black vignette. No additional lamp is introduced. */
+#talatalaCamera .lantern-light{background:radial-gradient(ellipse 490px 525px at var(--lx) var(--ly),#ffba711a 0%,#e5903e07 20%,#25120d26 45%,#140c0d91 72%,#0c080bd9 93%,#09070af4 100%)}
+#bridgeCamera .lantern-light{background:radial-gradient(ellipse 400px 520px at var(--lx) var(--ly),#ffb76515 0%,#d7944208 20%,#24120e2e 44%,#110b0e91 72%,#09070aee 100%)}
+#mahatalaCamera .lantern-light{background:radial-gradient(ellipse 485px 515px at var(--lx) var(--ly),#ffbf761b 0%,#e5a05b08 24%,#25120d22 47%,#140c0d91 76%,#09070af1 100%)}
+#waterReflection{background:radial-gradient(ellipse 61px 132px at var(--wx,520px) 585px,#be813d40,transparent 82%);}
+
+/* The far anchor is the same foreground post seen at the next camera angle. */
+.bridge-posts{clip-path:path("M88 348 L119 348 L122 496 L113 506 L87 505 L84 491 Z M1034 352 L1063 352 L1070 509 L1063 515 L1036 514 L1031 504 Z")}
+
+/* Rasatala — a distinct cavern, separate from the earlier painted galleries.
+   The four plates and contact-anchored cels are scrubbed by the existing scroll. */
+#journey{height:4965vh}
+.ras-camera{width:1214px;height:683px;visibility:hidden;isolation:isolate;background:#100d09}
+.ras-camera>.landscape{filter:saturate(.87) contrast(1.02)}
+.ras-original-dock{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.ras-camera .skills-inscription{z-index:2}
+.ras-boat-rig{position:absolute;width:300px;height:84px;transform-origin:center bottom;z-index:4;pointer-events:none;filter:brightness(.84) saturate(.82) sepia(.08)}
+.ras-hull{position:absolute;inset:0;width:300px;height:84px;z-index:0}
+.ras-gunwale{z-index:5;clip-path:polygon(0 36%,8% 50%,20% 62%,35% 67%,50% 65%,65% 57%,79% 40%,92% 13%,100% 0,100% 100%,0 100%)}
+.ras-pose{position:absolute;object-fit:fill;transform-origin:center bottom;pointer-events:none;z-index:5;filter:saturate(.88) sepia(.08) brightness(.85) contrast(1.03);will-change:transform}
+.ras-rider{z-index:2;filter:saturate(.88) brightness(.94)}
+.ras-boat-lamp{width:24px;height:38px;position:absolute;left:220px;bottom:34px;z-index:3;filter:brightness(1.25)}
+.ras-oar{position:absolute;width:6px;height:116px;background:linear-gradient(90deg,#3a2317,#92623e 40%,#c2915d 67%,#604029);border-radius:3px;transform-origin:50% 7px;z-index:6;box-shadow:1px 1px 1px #140f0a90}
+.ras-oar:after{content:"";position:absolute;top:86px;left:-6px;width:18px;height:37px;background:url('assets/lift-deck.webp') center/auto 100%;border-radius:35% 35% 48% 48%;box-shadow:inset 0 0 2px #20170e}
+.ras-wake{position:absolute;z-index:3;height:26px;border-radius:50%;background:repeating-radial-gradient(ellipse at center,transparent 0 5px,#b49a6230 6px,transparent 8px 12px);mix-blend-mode:screen;filter:blur(.6px);pointer-events:none}
+.ras-camera .ras-dock-walker{z-index:6}
+.ras-foot-shadow{position:absolute;height:9px;transform:translate(-50%,-50%);border-radius:50%;background:#140c08;filter:blur(3px);z-index:3;pointer-events:none}
+.ras-camera .ras-light{z-index:10;pointer-events:none;background:radial-gradient(ellipse 465px 390px at var(--lx) var(--ly),#ffbd721a 0%,#e5a05b08 24%,#25120d22 47%,#140c0da4 76%,#09070af8 100%)}
+.ras-fall{z-index:6}.ras-loose-lamp{position:absolute;width:24px;height:38px;z-index:7;pointer-events:none}
+.ras-splash{position:absolute;width:155px;height:36px;border-radius:50%;z-index:8;transform:translate(-50%,-50%) scale(calc(.5 + var(--splash)));background:repeating-radial-gradient(ellipse at center,transparent 0 10px,#c4c0a044 12px,transparent 14px 21px);pointer-events:none}
+.ras-drop{position:absolute;width:3px;height:8px;left:50%;top:50%;border-radius:50%;background:#c2b79180;transform:translate(calc((var(--i) - 4)*18px*var(--splash)),calc(-80px*sin(var(--splash)*3.1416))) rotate(calc((var(--i) - 4)*13deg))}
+.ras-sunk{filter:brightness(.62) saturate(.58) sepia(.25) hue-rotate(18deg) blur(.4px);z-index:4}
+.ras-bubbles{position:absolute;z-index:3;pointer-events:none}
+.ras-bubble{position:absolute;display:block;width:calc(3px + mod(var(--i),4)*1.2px);height:calc(3px + mod(var(--i),4)*1.2px);border:1px solid #b2ac7188;border-radius:50%;transform:translate(calc(sin(var(--i)*2rad)*20px),calc(-12px*var(--i) - 100px*var(--sink)))}
+.ras-blackout,.ras-eye-dark{position:absolute;inset:0;background:#030403;z-index:12;pointer-events:none}
+.ras-open-eye{z-index:2}.ras-eye-dark{background:radial-gradient(ellipse at 46% 50%,#000 12%,#000 100%)}
+.ras-camera:has(.ras-open-eye)>.landscape{filter:saturate(.85) brightness(.83)}
+.ras-root-shade{position:absolute;inset:0;z-index:9;pointer-events:none;background:radial-gradient(ellipse 570px 425px at var(--rx,320px) 365px,transparent 28%,#170d0c2c 58%,#080606c0 100%);mix-blend-mode:multiply}
+.ras-career{position:absolute;inset:0;z-index:3;color:#44271a;mix-blend-mode:multiply;text-align:center;pointer-events:none;text-shadow:0 .3px #89664644}
+.ras-career-head{position:absolute;top:270px;left:710px;width:275px}
+.ras-career-head h2{font-size:26px;font-weight:500;line-height:1.13;margin:0 0 7px}
+.ras-career-head p{font-size:20px;margin:0;line-height:1.2}
+.ras-career-roles{position:absolute;top:397px;left:663px;width:361px}
+.ras-career-roles h3{font-size:22px;line-height:1.15;margin:0 0 5px;font-weight:500}
+.ras-career-roles p{font-size:16px;line-height:1.25;margin:0 0 15px}
+.ras-wet{filter:brightness(.72) saturate(.72) sepia(.09) contrast(1.12);z-index:5}
+.ras-bare{position:absolute;inset:0;width:1214px;height:683px;z-index:5;filter:brightness(.79) saturate(.72) sepia(.12);pointer-events:none}
+.ras-dead-lamp{position:absolute;left:105px;top:576px;width:28px;height:43px;transform:rotate(-64deg);filter:brightness(.32) saturate(.35);z-index:4}
+.ras-cut-black{position:absolute;inset:0;z-index:19;opacity:0;background:#050403;pointer-events:none}
+
+/* Ferry rebuild: no oar exists. A wet, gas-driven ferry with real depth
+   ordering at the stern, fracture, spray and subsurface waterline. */
+#journey{height:5189vh}
+.ras-smoke{position:absolute;z-index:3;pointer-events:none;object-fit:contain;filter:saturate(.56) sepia(.07) brightness(.72);mix-blend-mode:screen;transform-origin:center}
+.ras-boat-rig{z-index:5}
+.ras-camera .ras-dock-walker{z-index:4}
+.ras-rider{z-index:2}
+.ras-gunwale{z-index:5}
+.ras-wreck{position:absolute;z-index:5;pointer-events:none}
+.ras-fragment{position:absolute;width:300px;height:84px;filter:brightness(.75) saturate(.77);transform-origin:50% 90%;pointer-events:none}
+.ras-stern{clip-path:polygon(0 0,53% 0,46% 22%,57% 38%,48% 54%,56% 71%,45% 87%,49% 100%,0 100%)}
+.ras-bow{clip-path:polygon(53% 0,100% 0,100% 100%,49% 100%,45% 87%,56% 71%,48% 54%,57% 38%,46% 22%)}
+.ras-splinter{position:absolute;left:0;top:0;width:5px;height:22px;background:url('assets/lift-deck.webp') center/auto 100%;clip-path:polygon(10% 12%,80% 0,100% 61%,45% 100%,0 73%);filter:brightness(.74)}
+.ras-serpent-plane{position:absolute;inset:0 0 auto;width:100%;overflow:hidden;z-index:3;pointer-events:none}
+.ras-serpent{position:absolute;object-fit:fill;transform-origin:center bottom;filter:brightness(.83) saturate(.73) contrast(1.08)}
+.ras-impact{position:absolute;z-index:7;pointer-events:none;filter:saturate(.62) brightness(.79);mix-blend-mode:screen;object-fit:contain}
+.ras-jumper{z-index:8;filter:sepia(.12) saturate(.77) brightness(.77)}
+.ras-surface{z-index:6;mask-image:linear-gradient(#000 0 54%,transparent 78%)}
+.ras-loose-lamp{width:32px;height:auto;filter:brightness(.75)}
+.ras-sunk{z-index:5;filter:brightness(.56) saturate(.54) sepia(.27) hue-rotate(15deg) blur(.25px)}
+.ras-bubble{background:radial-gradient(circle at 28% 26%,#c8d1b04a,transparent 55%);border:.7px solid #b2bb9a55}
+.ras-dead-lamp{left:124px;top:578px;width:57px;height:auto;transform:rotate(-8deg);filter:saturate(.68) sepia(.17) brightness(.68);object-fit:contain}
+.ras-career-head{left:681px;top:266px;width:320px;padding:0 10px}
+.ras-career-head h2{white-space:nowrap;font-size:22.5px;line-height:1.2;letter-spacing:.3px;font-weight:500;margin:0 0 9px}
+.ras-career-head p{font-size:18px;font-style:italic;line-height:1.15;letter-spacing:.25px;margin:0}
+.ras-career-roles{left:670px;top:400px;width:345px;padding:0 11px}
+.ras-career-roles h3{white-space:nowrap;font-size:20px;font-weight:500;letter-spacing:.05px;line-height:1.2;margin:0 0 5px}
+.ras-career-roles p{font-size:15.5px;letter-spacing:.35px;line-height:1.25;margin:0 0 14px}
+.ras-career{color:#482917;opacity:.93;text-shadow:0 .6px #f2c58947,0 -.5px #40211351}
+.ras-wet{filter:brightness(.75) saturate(.76) sepia(.12) contrast(1.08)}
+.ras-bare{filter:brightness(.78) saturate(.80) sepia(.22) hue-rotate(-7deg)}
+.ras-smoke{height:78px;object-fit:fill;transform-origin:center;filter:saturate(.55) brightness(.69);mask-image:linear-gradient(transparent,#000 20% 73%,transparent)}
+.ras-surface{mask-image:linear-gradient(#000 0 60%,transparent 85%)}
+.ras-boat-lamp{left:183px;bottom:18px}
+.ras-career-head h2{font-variant:small-caps;letter-spacing:.45px}
+
+/* Physically sized original character cels. A true horizontal water
+   plane hides the submerged body; the painted ripples remain above it. */
+.ras-surface-plane{position:absolute;inset:0 0 auto;width:100%;overflow:hidden;z-index:6;pointer-events:none}
+.ras-surface{mask-image:none;filter:brightness(.83) saturate(.82) sepia(.08)}
+.ras-boat-lamp{left:183px;bottom:21px;width:22px;height:auto;object-fit:contain;filter:brightness(1.15);background:none}
+.ras-pose{filter:brightness(.93) saturate(.95)}
+.ras-rider{filter:brightness(1.04) saturate(1.05)}
+.ras-wet,.ras-bare{filter:sepia(.83) hue-rotate(-9deg) saturate(1.14) brightness(var(--banyan-actor-light,.73)) contrast(1.10)}
+.ras-sunk{filter:brightness(.75) saturate(.64) sepia(.19) hue-rotate(13deg) blur(.25px)}
+.ras-jumper{filter:brightness(.91) saturate(.9)}
+.ras-career-head{left:720px;top:264px;width:250px;padding:0 13px}
+.ras-career-head h2{white-space:normal;font-variant:normal;font-size:22px;line-height:1.04;letter-spacing:.2px;margin:0 0 9px}
+.ras-career-head p{font-size:16.5px;line-height:1.1;margin:0}
+.ras-career-roles{left:675px;top:395px;width:337px;padding:0 15px}
+.ras-career-roles h3{font-size:19px;line-height:1.2;margin:0 0 4px}
+.ras-career-roles p{font-size:15px;line-height:1.18;margin:0 0 15px}
+
+/* The stool is already inside the ferry when the boat is first shown.
+   The same fixed seat stays with the hull and is masked by its near rail. */
+.ras-boat-stool{position:absolute;left:92px;top:36px;width:57px;height:auto;z-index:1;pointer-events:none;filter:brightness(.86) saturate(.88)}
+.ras-wreck-stool{position:absolute;left:0;top:0;width:57px;height:auto;pointer-events:none;filter:brightness(.68) saturate(.80);transform-origin:center bottom}
+/* Matching earlier camera angle, when the moored ferry first enters view. */
+.mahatala-stool{position:absolute;left:985px;top:520px;width:48px;height:auto;z-index:2;clip-path:polygon(0 0,100% 0,100% 71%,0 75%);filter:saturate(.86) brightness(.82);pointer-events:none}
+
+/* Tight contact shadow in the banyan chamber, beneath the planted shoe. */
+.ras-banyan-contact{height:5px;filter:blur(1.25px);background:#23130e;z-index:4}
+
+/* The far side of the banyan: both scenes remain a single lateral plane. */
+#journey{height:6441.8vh}
+.ras-passage-actor{z-index:5;filter:sepia(.61) hue-rotate(-7deg) saturate(.86) brightness(var(--banyan-actor-light,.78)) contrast(1.07)}
+.ras-root-occlusion{z-index:6}
+.ras-passage-shadow{height:7px;filter:blur(2px)}
+.ras-passage-shade{position:absolute;inset:0;z-index:8;pointer-events:none;background:radial-gradient(ellipse 700px 470px at 71% 77%,transparent 18%,#110b0b45 67%,#070505c9 100%)}
+.ras-court-shade{position:absolute;inset:0;z-index:8;pointer-events:none;background:radial-gradient(ellipse 850px 530px at 59% 72%,transparent 20%,#1b120c22 66%,#0b0806a8 100%)}
+.ras-testimony{position:absolute;z-index:3;left:817px;top:176px;width:245px;text-align:center;color:#4a281b;mix-blend-mode:multiply;text-shadow:0 .5px #b57c5470;pointer-events:none}
+.ras-testimony h2{font-size:32px;font-weight:500;letter-spacing:.4px;margin:0;line-height:1.15}
+
+/* Inactive cameras must not paint even when a descendant has visibility:visible. */
+.ras-camera[hidden]{display:none!important;pointer-events:none}
+#journey{height:6582vh}
+.ras-crevice-light{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;background:radial-gradient(ellipse 80px 190px at 94% 78%,#79b9ac88 0%,#426d6f48 34%,transparent 80%);mix-blend-mode:screen;clip-path:polygon(87% 48%,94% 32%,99% 42%,100% 66%,96% 85%,91% 86%,89% 70%)}
+.ras-fall-ledge{z-index:7;opacity:0;clip-path:polygon(0 86%,84% 85%,89% 84%,93% 85.5%,96% 86%,100% 87%,100% 100%,0 100%)}
+.ras-fall-cel{position:absolute;z-index:5;pointer-events:none;transform-origin:center;filter:sepia(.5) hue-rotate(-6deg) saturate(.87) brightness(var(--fall-light,.77)) contrast(1.06);will-change:transform}
+.ras-slip-dust{position:absolute;z-index:8;left:1094px;top:601px;pointer-events:none}
+.ras-dirt{position:absolute;width:4px;height:3px;background:#a2845a;border-radius:40%;box-shadow:1px 1px #4e2e20}
+.ras-vertical-shaft{background:#0c0c0c}
+.ras-shaft-vignette{position:absolute;inset:0;z-index:8;pointer-events:none;background:linear-gradient(90deg,#0906068c,transparent 38% 65%,#08070783)}
+.ras-shaft-foreground{z-index:6;pointer-events:none;clip-path:polygon(0 0,24% 0,20% 20%,25% 39%,18% 60%,22% 85%,28% 100%,0 100%)}
+.ras-testimony{left:815px;top:123px;width:246px}
+.ras-testimony h2{font-size:29px;margin:0 0 8px}
+.ras-draft-label{font-size:11.8px;margin:0 0 12px;letter-spacing:.1px;font-style:italic;color:#633d29}
+.ras-testimony blockquote{font-size:15px;line-height:1.3;margin:0 auto 13px;max-width:215px;padding:0 3px;color:#492d20}
+.ras-testimony blockquote:not(:last-child):after{content:' ';display:block;border-top:1px solid #774d3350;width:43px;margin:9px auto 0}
+
+.ras-shaft-career{position:absolute;z-index:3;left:422px;top:143px;width:190px;text-align:center;color:#4d2a18;mix-blend-mode:multiply;line-height:1.05;pointer-events:none}
+.ras-shaft-career div:first-child{height:85px;padding:9px 8px;font-size:14px}
+.ras-shaft-career div:last-child{padding:10px 4px;font-size:11px}
+.ras-shaft-career b,.ras-shaft-career i{display:block;font-weight:normal;margin:0 0 4px}
+.ras-shaft-career i{font-size:.9em}
+
+/* Reserve the writing surface: shorter lines avoid the painted vines. */
+.ras-testimony blockquote{max-width:202px;font-size:14.5px;margin-bottom:11px}
+
+/* Discreet audio control, using the same etched brown and gold palette. */
+.sound-toggle{position:absolute;left:24px;bottom:24px;z-index:15;display:flex;align-items:center;gap:7px;padding:8px 12px;min-height:39px;background:#30221bdc;color:#eedbbb;border:1px solid #bc94616e;border-radius:3px;font:italic 14px Georgia,serif;cursor:pointer;box-shadow:0 1px 5px #09060470;touch-action:manipulation}
+.sound-toggle:hover,.sound-toggle:focus-visible{background:#513a28ee;color:#fff1d6}
+.sound-toggle:focus-visible{outline:2px solid #e2c38f;outline-offset:2px}
+.sound-icon{display:block;width:18px;height:18px}.sound-icon svg{display:block;width:100%;height:100%}
+.sound-toggle[data-playing="true"] .sound-slash,.sound-toggle:not([data-playing="true"]) .sound-waves{display:none}
+@media(max-width:650px){.sound-toggle{left:14px;bottom:16px;padding:7px;min-width:38px;min-height:38px;justify-content:center}.sound-toggle .sound-label{display:none}}
+/* Final passage and the other end of the well. */
+#journey{height:7526.8466vh}
+.ras-camera .well-front{z-index:7;pointer-events:none}
+.ras-camera .entry-front{clip-path:polygon(59.1% 63%,64% 66%,72% 69.5%,80% 70%,88% 67.5%,91.7% 63%,91.7% 86%,59.1% 86%)}
+.ras-camera .exit-front{clip-path:polygon(7.1% 70%,10% 73%,16% 74.7%,22% 73.5%,24.9% 70%,24.9% 84%,7.1% 84%)}
+.ras-camera .well-actor{z-index:5;filter:sepia(.3) saturate(.85) brightness(var(--fall-light,.9))}
+.ras-camera .final-walker{filter:sepia(.32) saturate(.83) brightness(.95);z-index:8}
+.well-ripple{position:absolute;border:2px solid #c5785b75;border-radius:50%;pointer-events:none;z-index:6;box-shadow:0 0 10px #511010aa,inset 0 0 9px #cb785d40}
+.entry-ripple{left:915px;top:430px;width:230px;height:34px}
+.exit-ripple{left:194px;top:481px;width:120px;height:24px}
+.blood-rotation{position:absolute;inset:0;transform-origin:center;pointer-events:none}
+.blood-rotation>.landscape{width:100%;height:100%;position:absolute;inset:0}
+.blood-traveler{filter:sepia(.5) hue-rotate(-24deg) saturate(.8) brightness(.65)}
+.blood-particles,.blood-veil{position:absolute;inset:0;pointer-events:none}
+.blood-particle{position:absolute;width:3px;height:3px;background:#d39b7d;border-radius:50%;filter:blur(.6px)}
+.blood-veil{background:radial-gradient(ellipse,#b3392e30,#260506a8);z-index:9}
+.final-contact{position:absolute;z-index:10;left:603px;top:289px;width:157px;height:131px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Georgia,serif;color:#43291a;transform:rotate(2deg) skewX(-7deg);pointer-events:auto;text-align:center}
+.final-contact h2{font-size:25px;line-height:.96;margin:0 0 7px;font-weight:500}
+.final-contact a{display:block;color:inherit;text-decoration:none;font-size:19px;line-height:1.26;margin:1px 0}
+.final-contact a:hover,.final-contact a:focus-visible{text-decoration:underline;color:#8b3021;outline:1px solid #8b3021;outline-offset:2px}
+.final-contact[inert]{pointer-events:none}
+
+/* v55: the blood well is part of the original testimonial courtyard. */
+.well-court>.landscape,.well-court .well-front{filter:saturate(.87) contrast(1.02)}
+.well-court .entry-front{clip-path:polygon(77.1% 74%,79% 77%,85% 79.7%,91.6% 80%,97% 77.7%,98.3% 74%,98.5% 88%,96% 90%,80% 90%,77% 88%)}
+.new-well-pose{position:absolute;pointer-events:none;z-index:5;will-change:transform,opacity;filter:sepia(.12) saturate(.78) brightness(.84) contrast(1.02)}
+.well-grab{z-index:6;filter:saturate(.69) brightness(.79);clip-path:polygon(8% 3%,17% 0,25% 3%,35% 20%,44% 32%,57% 46%,72% 58%,78% 55%,91% 62%,97% 71%,96% 90%,90% 100%,65% 96%,48% 75%,34% 55%,18% 47%,4% 40%,3% 28%,5% 18%,8% 11%)}
+.well-court .entry-ripple{left:1066px;top:509px;width:185px;height:27px}
+.well-ripple{border:1.4px solid #c0774a63;box-shadow:none;mix-blend-mode:soft-light}
+.blood-rotation>.landscape{filter:brightness(.73) saturate(.8) contrast(1.08)}
+.blood-traveler{filter:sepia(.25) hue-rotate(-17deg) saturate(.9) brightness(.74) contrast(1.04)}
+.blood-double{position:absolute;pointer-events:none;z-index:6;filter:sepia(.13) saturate(.76) brightness(.78);will-change:transform,opacity}
+.blood-particles{z-index:7}.blood-particle{background:#c89b77;width:2px;height:2px;filter:none}
+.blood-veil{background:radial-gradient(ellipse,#5b210b0a,#2a0708b8)}
+.approved-final>.landscape,.approved-final .well-front{filter:none;transform:scale(1.014)}
+.approved-final .exit-front{clip-path:polygon(8.5% 74.2%,10.3% 77%,15% 79.2%,20.2% 79.5%,25.3% 77%,27.2% 74.3%,27.4% 88%,24% 90%,10% 90%,8.4% 87%)}
+.approved-final .exit-ripple{left:217px;top:512px;width:160px;height:25px}
+.approved-final .well-actor,.approved-final .final-walker{filter:sepia(.16) saturate(.82) brightness(.89) contrast(1.05) hue-rotate(-9deg)}
+.final-long-shadow{position:absolute;z-index:3;width:295px;height:34px;transform-origin:right center;transform:translate(-100%,-50%) rotate(-22deg);background:#594238;clip-path:polygon(0 46%,11% 24%,28% 27%,42% 10%,61% 30%,100% 40%,100% 61%,52% 76%,34% 97%,13% 72%);filter:blur(2px);pointer-events:none}
+.approved-final .final-contact{left:648px;top:289px;width:89px;height:145px;transform:rotate(1deg) skewX(-5deg);align-items:flex-start;justify-content:flex-start;color:#43291a;gap:0}
+.approved-final .final-contact h2{width:150px;margin:0 0 7px -34px;font-size:30px;line-height:1.02;text-align:center}
+.approved-final .final-contact a{font-size:23px;line-height:1.13;margin:0 0 0;white-space:nowrap}
+.exit-volume{position:absolute;inset:0;z-index:5;pointer-events:none}
+
+/* v56: physically masked painted action, isolated from the ordinary walk. */
+.well-action{position:absolute;inset:0;width:1214px;height:683px;pointer-events:none;z-index:5;opacity:0}
+.court-action{filter:sepia(.13) saturate(.74) brightness(.83) contrast(1.03)}
+.blood-action{filter:sepia(.25) hue-rotate(-12deg) saturate(.77) brightness(.79) contrast(1.05)}
+.exit-action{filter:sepia(.16) saturate(.82) brightness(.89) contrast(1.05) hue-rotate(-9deg)}
+
+/* Complete painted cinematic shots cover the world but remain below navigation. */
+.well-cinematic{position:absolute;inset:0;width:100%;height:100%;visibility:hidden;pointer-events:none;z-index:9;background:#29130e;}
+
+/* v59: formal contact inscription; front-facing, evenly spaced, no tilted text */
+.approved-final .final-contact{
+  left:590px;top:288px;width:146px;height:145px;transform:none;
+  display:flex;align-items:center;justify-content:center;text-align:center;gap:0;
+  color:#432b1e;text-shadow:0 .35px #a97b5350;
+}
+.approved-final .final-contact h2{
+  width:auto;margin:0 0 8px;font-size:24px;font-weight:400;line-height:1.14;letter-spacing:.2px;
+  white-space:nowrap;
+}
+.approved-final .final-contact a{
+  display:block;width:112px;text-align:center;font-size:18px;line-height:1.2;
+  margin:0;padding:4px 0;border-top:1px solid #916f4540;letter-spacing:.2px;
+}
+.approved-final .final-contact a:hover,.approved-final .final-contact a:focus-visible{color:#862f22;text-decoration:underline}
+
+.final-desk-layer{position:absolute;inset:0;transform:scale(1.014);z-index:1;pointer-events:none}
+.formal-desk-art{position:absolute;left:424.284px;top:169.402px;width:458.49px;height:500.507px;object-fit:fill;mask-image:linear-gradient(to right,transparent,#000 11%,#000 89%,transparent),linear-gradient(to bottom,transparent,#000 10%,#000 90%,transparent);mask-composite:intersect;}
+
+/* Compact, readable fictional review examples etched onto the static plaque only. */
+.ras-testimony h2{font-size:27px;margin-bottom:4px}
+.ras-testimony .ras-review-note{font-size:12px;font-style:italic;color:#583423;margin:0 0 10px}
+.ras-testimony blockquote{font-size:14px;line-height:1.23;margin:0 auto 9px;max-width:202px}
+.ras-testimony blockquote cite{display:block;font-size:11.8px;line-height:1.25;font-weight:600;font-style:normal;margin-top:3px}
+.ras-testimony blockquote:not(:last-child):after{margin-top:7px;width:35px}
+#stage.well-film-active #guide{visibility:hidden}
+
+
+/* v64: the user's approved full painting is the only final background. */
+.approved-final{width:1214px;height:607px;overflow:visible;background:#9e6a50 url('assets/rasatala/final-wide63.webp') center/100% 100% no-repeat}
+.approved-final>.landscape{visibility:visible;transform:none;filter:none;width:100%;height:100%}
+/* Text is registered to the painted face, not a skewed flex box. */
+.approved-final .final-contact{
+  left:590px;top:269px;width:145px;height:111px;display:block;transform:none;
+  color:#4b2b1a;text-shadow:0 .25px #b3845440;pointer-events:none;
+}
+.approved-final .final-contact h2{
+  position:absolute;left:38px;top:6px;width:77px;margin:0;
+  font-size:15.5px;line-height:1.03;letter-spacing:0;font-weight:400;
+  text-align:center;white-space:normal;transform:rotate(1deg);
+}
+.approved-final .final-contact a{
+  position:absolute;left:45px;top:48px;width:76px;height:17px;
+  padding:0;margin:0;border:0;font-size:15.5px;line-height:17px;
+  letter-spacing:0;text-align:left;transform:rotate(1deg);pointer-events:auto;
+}
+.approved-final .final-contact a:nth-of-type(2){left:43px;top:65px}
+.approved-final .final-contact a:nth-of-type(3){left:41px;top:82px}
+.approved-final .final-contact[inert] a{pointer-events:none}
+
+
+/* Ancient limewashed shrine boards, painted into the same world behind
+   the traveller and below the existing lantern shade. Live text is
+   independently typeset on the approved blank painted asset. */
+#caseCamera .cellar-inscription{
+ z-index:3;left:587px;top:174px;width:266px;height:138px;
+ box-sizing:border-box;padding:22px 22px 24px;
+ display:flex;flex-direction:column;justify-content:center;align-items:center;gap:7px;
+ background:url('assets/shrine-board.webp') center/100% 100% no-repeat;
+ color:#472315;opacity:0;text-shadow:none;transition:opacity .15s linear;
+}
+#caseCamera .cellar-inscription span{font-size:20px;font-weight:600;letter-spacing:1.7px;line-height:1.1}
+#caseCamera .cellar-inscription strong{font-size:26px;font-weight:700;letter-spacing:.45px;line-height:1.1}
+
+#caseCamera .case-section{z-index:3;box-shadow:none;pointer-events:none}
+#caseCamera .folios button, #caseCamera .folios button:hover, #caseCamera .folios button:focus-visible{filter:none;background:transparent;box-shadow:none}
+#caseCamera .folios button[aria-hidden="false"]{cursor:pointer}
+#caseCamera .folios button .wall-inscription{
+ position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ left:var(--inscription-x);top:var(--inscription-y);
+ width:var(--inscription-width);min-width:0;max-width:none;height:138px;min-height:0;
+ margin:0;padding:19px 16px 20px;transform:none;box-sizing:border-box;
+ isolation:isolate;background:transparent;border:0;border-radius:0;box-shadow:none;outline:0;
+ color:#472315;text-shadow:none;
+ font:400 15px/1.25 Georgia,'Times New Roman',serif;
+ text-align:center;white-space:normal;letter-spacing:0;
+ opacity:var(--inscription-light,0);visibility:visible;pointer-events:none;
+ transition:opacity .15s linear;
+}
+#caseCamera .folios button .wall-inscription::before{
+ content:'';position:absolute;inset:0;z-index:-1;
+ background:url('assets/shrine-board.webp') center/100% 100% no-repeat;
+ pointer-events:none;
+}
+#caseCamera .folios button .wall-inscription::after{content:none}
+#caseCamera .folios button .wall-inscription strong{
+ display:block;font-size:17px;line-height:1.1;font-weight:700;letter-spacing:.015em;text-transform:uppercase;max-width:100%;
+}
+#caseCamera .folios button .wall-inscription small{
+ display:block;margin:6px auto 0;font:400 14px/1.19 Georgia,'Times New Roman',serif;color:inherit;
+}
+#caseCamera .folios button .wall-inscription em{
+ display:block;margin:7px auto 0;font:italic 13.5px/1.15 Georgia,'Times New Roman',serif;
+ color:inherit;text-decoration:underline;text-decoration-color:#63341e;text-underline-offset:3px;
+}
+#caseCamera .folios button.inscription-lit[aria-hidden="false"] .wall-inscription{pointer-events:auto;cursor:pointer}
+#caseCamera .folios button[aria-hidden="false"]:hover .wall-inscription,
+#caseCamera .folios button[aria-hidden="false"]:focus-visible .wall-inscription{
+ background:transparent;border:0;box-shadow:none;outline:0;color:#472315;opacity:var(--inscription-light,0);
+}
+#caseCamera .folios button:hover .wall-inscription em,
+#caseCamera .folios button:focus-visible .wall-inscription em{color:#7b2e17;text-decoration-color:#7b2e17}
+#caseCamera .case-section.approaching .folios button .wall-inscription{pointer-events:none;opacity:0;visibility:hidden}
+@media(max-width:650px){
+ #caseCamera .folios button .wall-inscription strong{font-size:16px}
+ #caseCamera .folios button .wall-inscription small{font-size:14px}
+ #caseCamera .folios button .wall-inscription em{font-size:13px}
+ .stage.cellar-view #guide{max-width:calc(100% - 24px);white-space:normal;text-align:center}
+}
+#caseCamera .folios button[aria-hidden="true"] .wall-inscription{
+ opacity:0!important;visibility:hidden!important;pointer-events:none!important;transition:none!important;
+ background:transparent!important;border:0!important;box-shadow:none!important;
+}
+
+/* World-mounted plaques: the same art layer as the cracked plaster.
+   Their faces receive the moving lantern shadow; the traveller is
+   composited in front, not under the typography. */
+#caseCamera .shrine-mounted-board{
+ position:absolute;height:138px;pointer-events:none;
+ background:url('assets/shrine-board.webp') center/100% 100% no-repeat;
+ filter:brightness(.88) saturate(.86) drop-shadow(1px 3px 2px #27130dbb);
+}
+/* #caseCamera .cellar-inscription{top:265px;background:none;justify-content:flex-start;padding-top:17px} */
+#caseCamera .cellar-inscription{
+    top:265px;
+    background:none;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+#caseCamera .folios button .wall-inscription::before{content:none}
+#caseCamera .cellar-inscription,#caseCamera .folios button .wall-inscription{
+ color:#3a1d12;text-shadow:0 .35px .2px #9f754d55;
+}
+#caseCamera .case-section,#caseCamera .cellar-inscription{z-index:3}
+#caseCamera .lantern-actor{z-index:5}
+#caseCamera .lantern-light{z-index:9}
+/* Only the directional chevron remains; captions are no longer visible. */
+#guideText{display:none!important}
+#guide{padding:0;background:none!important;border:0!important;box-shadow:none!important;gap:0}
+#guide .guide-icon{display:block}
+/* Complete chapter navigation, with an accessible compact menu on smaller screens. */
+.stage .navigation{left:auto;right:25px;top:19px;min-height:44px;max-width:calc(100% - 50px);padding:5px 11px;gap:0}
+.navigation nav{display:flex;align-items:center;gap:0;flex-wrap:nowrap}
+.navigation nav a,.navigation nav .resume{font-size:clamp(13px,1.15vw,17px);padding:7px 9px;white-space:nowrap;line-height:1.15;border:0}
+.navigation nav a+a:before,.navigation nav .resume:before{margin-right:11px}
+.navigation nav a:focus-visible,.menu-toggle:focus-visible{outline:1px solid #efcf8c;outline-offset:3px}
+.menu-toggle{display:none}
+@media(max-width:1100px){
+ .stage .navigation{right:16px;top:15px;left:auto;min-height:0;padding:0;width:auto;max-width:calc(100% - 32px);display:block}
+ .menu-toggle{width:46px;height:44px;padding:11px 12px;display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;border:0;background:none;color:#f1dfb7;cursor:pointer}
+ .menu-toggle span{display:block;height:2px;background:currentColor;border-radius:1px;transform-origin:center;transition:transform .18s,opacity .18s}
+ .menu-open .menu-toggle span:nth-child(1){transform:translateY(10px) rotate(45deg)}
+ .menu-open .menu-toggle span:nth-child(2){opacity:0}
+ .menu-open .menu-toggle span:nth-child(3){transform:translateY(-10px) rotate(-45deg)}
+ .navigation nav{display:none;position:absolute;right:0;top:calc(100% + 8px);width:min(252px,calc(100vw - 32px));max-height:calc(100dvh - 87px);overflow-y:auto;padding:6px 14px;box-sizing:border-box;flex-direction:column;align-items:stretch;gap:0;background:#30221df7;border:1px solid #916b4f;box-shadow:0 4px 14px #110907aa;border-radius:3px}
+ .navigation.menu-open nav{display:flex}
+ .navigation nav a,.navigation nav .resume{font-size:16px;line-height:1.2;padding:11px 4px;color:#f2dfb7}
+ .navigation nav a+a{border-top:1px solid #a47b4930}
+ .navigation nav a+a:before,.navigation nav .resume:before{display:none}
+}
