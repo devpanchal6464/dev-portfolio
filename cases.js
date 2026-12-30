@@ -117,6 +117,32 @@
     #caseEvidenceViewer .evidence-image-area.enlarged img{max-width:none;max-height:none;min-width:100%;height:auto}
     #caseEvidenceViewer .evidence-counter{font-size:13px}
     @media(max-width:650px){#murtiDetails .case-evidence-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#murtiDetails .case-evidence-card{padding:3px}#caseEvidenceViewer{padding:9px}#caseEvidenceViewer button,#caseEvidenceViewer a{padding:7px 9px;font-size:12px}}
+
+    /* Case reader: dark ink against the existing painted parchment. */
+    #murtiReader .cloud-art{filter:brightness(1.075) saturate(.86)}
+    #murtiReader .cloud-content{color:#20140d;font-weight:500;scrollbar-color:#62462e #efd29d;line-height:1.48}
+    #murtiReader .cloud-content h2{color:#2d160e;font-weight:700}
+    #murtiReader .cloud-content h3{color:#331909;font-weight:700}
+    #murtiReader .cloud-content .cloud-client{color:#352015;font-weight:600;border-bottom-color:#8b5d36}
+    #murtiDetails .case-stat{background:#f5e0b7;border:1px solid #83603b;box-shadow:inset 0 0 0 2px #fff1ce}
+    #murtiDetails .case-stat strong{color:#371a0c;font-weight:700}
+    #murtiDetails .case-stat span{color:#28180e;font-weight:700;font-size:.82em}
+    #murtiDetails .case-stat small{color:#392719;font-weight:500;font-size:.74em}
+    #murtiDetails .case-contents{border-bottom-color:#86603a}
+    #murtiDetails .case-contents button{color:#fff3ce;background:#51301d;border:1px solid #392010;font-size:.79em;font-weight:600}
+    #murtiDetails .case-contents button:hover{background:#6b4027;color:#fff7e2}
+    #murtiDetails .case-contents button:focus-visible{outline-color:#2d160e}
+    #murtiDetails .case-tools li{background:#f3dfb9;border:1px solid #987044;color:#2b190f;font-weight:600}
+    #murtiDetails .case-evidence{border-top-color:#86603a}
+    #murtiDetails .case-evidence-note{color:#392318;font-size:.82em;font-weight:500}
+    #murtiDetails .case-evidence-card{background:#efd7af;color:#29180e;border-color:#805538}
+    #murtiDetails .case-evidence-card span{font-size:.77em;font-weight:600}
+    @media(max-width:650px){
+      #murtiDetails .case-stat small{font-size:.74em}
+      #murtiDetails .case-stat strong{font-size:22px}
+      #murtiDetails .case-stat span{font-size:.82em}
+      #murtiDetails .case-evidence-card span{font-size:.78em}
+    }
   `;
   document.head.append(galleryStyle);
   const viewer=document.createElement('dialog');
