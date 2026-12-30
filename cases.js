@@ -61,6 +61,23 @@
   };
   const galleryStyle=document.createElement('style');
   galleryStyle.textContent=`
+    #murtiDetails .case-summary{margin:12px 0 17px}
+    #murtiDetails .case-summary h3{margin:0 0 10px}
+    #murtiDetails .case-stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,132px),1fr));gap:7px;margin:0 0 9px}
+    #murtiDetails .case-stat{display:flex;flex-direction:column;min-width:0;gap:3px;padding:10px 11px;background:linear-gradient(125deg,#e0bb81b0,#f1d5a575);border:1px solid #a5794990;box-shadow:inset 0 0 0 2px #edc99360}
+    #murtiDetails .case-stat strong{display:block;font-size:clamp(23px,2.1vw,34px);font-weight:500;letter-spacing:-.03em;line-height:1.05;color:#753a22;font-variant-numeric:tabular-nums}
+    #murtiDetails .case-stat span{font-size:.75em;line-height:1.25;font-weight:600;color:#51301e}
+    #murtiDetails .case-stat small{font-size:.64em;line-height:1.25;color:#70492d}
+    #murtiDetails .case-contents{display:flex;gap:5px 8px;flex-wrap:wrap;margin:0 0 12px;padding:7px 0;border-bottom:1px solid #97653980}
+    #murtiDetails .case-contents button{font:inherit;font-size:.72em;line-height:1.25;color:#60381f;background:#c59b6450;border:1px solid #ac7847;padding:5px 9px;cursor:pointer;text-align:left}
+    #murtiDetails .case-contents button:hover{background:#b57d4360}
+    #murtiDetails .case-contents button:focus-visible{outline:2px solid #7a4424;outline-offset:2px}
+    #murtiDetails .case-tools{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px;padding:0}
+    #murtiDetails .case-tools li{list-style:none;background:#e9c99880;border:1px solid #aa7c4f60;padding:3px 8px!important;font-size:.77em!important;margin:0!important;color:#573923}
+    #murtiDetails .case-detail-section{scroll-margin-top:4px}
+    #murtiDetails .case-outcome{margin:6px 0 10px}
+    @media(max-width:650px){#murtiDetails .case-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}#murtiDetails .case-stat{padding:7px 5px}#murtiDetails .case-stat strong{font-size:22px}#murtiDetails .case-stat span{font-size:.73em}#murtiDetails .case-stat small{font-size:.66em}}
+
     #murtiDetails .case-evidence {margin:20px 0 8px;padding-top:12px;border-top:1px solid #80523480}
     #murtiDetails .case-evidence h3{margin:0 0 7px}
     #murtiDetails .case-evidence-note{font-size:.75em;font-style:italic;color:#684329;margin:0 0 10px}
@@ -211,7 +228,7 @@
   function fillEvidence(key){
     const list=evidence[key]||[];
     if(!list.length)return;
-    const section=document.createElement('section');section.className='case-evidence';
+    const section=document.createElement('section');section.className='case-evidence';section.dataset.caseSection='evidence';
     const title=document.createElement('h3');title.textContent='Visual Highlights';
     const note=document.createElement('p');note.className='case-evidence-note';note.textContent=list.some(([file])=>isVideo(file))?'Select an image to inspect it or a video to play.':'Select an image to inspect it.';
     const grid=document.createElement('div');grid.className='case-evidence-grid';
@@ -235,6 +252,59 @@
     });
     section.append(title,note,grid);details.append(section);
   }
+  // Results and responsibilities are derived from the existing portfolio and résumé.
+  // No new performance figures or client sites are inferred.
+  const caseMeta={
+    seo:{metrics:[['2,000+','Organic clicks','From 1,500'],['250K+','Search impressions','From 100K'],['62+','First-page keywords','Google search results']],role:'Managed SEO across six brands, including keyword research, on-page changes, technical fixes and performance monitoring.',tools:['Google Search Console','Google Analytics','Keyword research','Technical SEO']},
+    commerce:{metrics:[['3+','Marketplace platforms','Amazon, Flipkart, Blinkit']],role:'Developed WordPress websites for pet grooming and products, optimized product and service pages, and managed marketplace catalog, pricing and inventory.',tools:['WordPress','Amazon','Flipkart','Blinkit','Product SEO']},
+    web:{metrics:[['1.48K','Organic clicks','First 28 days'],['163K','Search impressions','First 28 days']],role:'Designed and developed the responsive education website, implemented on-page and technical SEO, improved page speed and monitored organic performance.',tools:['Google Search Console','Core Web Vitals','Sitemaps','On-page SEO']},
+    social:{metrics:[],role:'Planned and created social media content, visual designs and videos, working with the wider marketing team.',tools:['Canva','Content planning','Social media optimization','Video editing']},
+    leadership:{metrics:[['15+','Team members','Team management'],['5+','International markets','Integrated initiatives'],['200%','Digital revenue growth','Portfolio-reported'],['180%','Marketing efficiency growth','Portfolio-reported']],role:'Coordinated integrated campaigns, team collaboration, marketing automation and analytics across businesses and markets.',tools:['SEO','Social media','Paid campaigns','Marketing automation','Analytics']}
+  };
+  function makeSection(title,value,key){
+    const section=document.createElement('section');section.className='case-detail-section';section.dataset.caseSection=key;
+    const h=document.createElement('h3');h.textContent=title;section.append(h);
+    if(Array.isArray(value)){const ul=document.createElement('ul');for(const line of value){const li=document.createElement('li');li.textContent=line;ul.append(li)}section.append(ul)}
+    else if(value){const p=document.createElement('p');p.textContent=value;section.append(p)}
+    return section;
+  }
+  function jumpTo(key){
+    const target=[...details.querySelectorAll('[data-case-section]')].find(el=>el.dataset.caseSection===key);
+    if(!target)return;
+    const top=article.scrollTop+target.getBoundingClientRect().top-article.getBoundingClientRect().top-5;
+    article.scrollTo({top:Math.max(0,top),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  }
+  function renderCase(key){
+    const data=cases[key],meta=caseMeta[key];
+    document.getElementById('murtiTitle').textContent=data.title;
+    document.getElementById('murtiClient').textContent=data.client;
+    details.replaceChildren();
+    const list=[...data.left,...data.right],outcome=list.find(([h])=>h==='Results');
+    const contents=document.createElement('nav');contents.className='case-contents';contents.setAttribute('aria-label','Jump to case study section');
+    const jumps=[...(meta.metrics.length||outcome?[['Results','results']]:[]),['My role','role'],['Strategy & execution','strategy']];
+    if(evidence[key].length)jumps.push(['Visual highlights ('+evidence[key].length+')','evidence']);
+    for(const [label,dest] of jumps){const btn=document.createElement('button');btn.type='button';btn.textContent=label;btn.addEventListener('click',()=>jumpTo(dest));contents.append(btn)}
+    details.append(contents);
+    if(meta.metrics.length||outcome){
+      const summary=makeSection('Key results',null,'results');summary.classList.add('case-summary');
+      if(meta.metrics.length){
+        const grid=document.createElement('div');grid.className='case-stat-grid';
+        for(const [number,label,sub] of meta.metrics){const stat=document.createElement('div');stat.className='case-stat';const n=document.createElement('strong');n.textContent=number;const l=document.createElement('span');l.textContent=label;const sm=document.createElement('small');sm.textContent=sub;stat.append(n,l,sm);grid.append(stat)}
+        summary.append(grid);
+      }
+      // Keep qualitative outcomes too; quantified results are already displayed above.
+      if(key==='commerce'&&outcome){const ul=document.createElement('ul');ul.className='case-outcome';for(const line of outcome[1].slice(1)){const li=document.createElement('li');li.textContent=line;ul.append(li)}summary.append(ul)}
+      details.append(summary);
+    }
+    details.append(makeSection('My contribution',meta.role,'role'));
+    const toolSection=makeSection('Tools & platforms',null,'tools');const ul=document.createElement('ul');ul.className='case-tools';for(const name of meta.tools){const li=document.createElement('li');li.textContent=name;ul.append(li)}toolSection.append(ul);details.append(toolSection);
+    for(const [heading,value] of list){
+      if(heading==='Results')continue;
+      const id=(heading==='Strategy'||heading==='Approach')?'strategy':heading.toLowerCase().replaceAll(' ','-');
+      details.append(makeSection(heading,value,id));
+    }
+    fillEvidence(key);
+  }
   // Coordinates describe local facial areas in the 1366 x 683 painted world.
   // One alternate painted cel is masked to each eye/mouth area; all other art stays still.
   const portraits={
@@ -247,15 +317,6 @@
   let previous,savedY=0,active=null,utterance=null,zoom=null,awakenTimer=null,recording=null,mouthLoop=0;
   const supported='speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
   if(!supported&&!window.MurtiAudio)listen.hidden=true;
-  function fill(groups){
-    details.replaceChildren();
-    for(const [heading,body] of groups){
-      const section=document.createElement('section'),h=document.createElement('h3');h.textContent=heading;section.append(h);
-      if(Array.isArray(body)){const ul=document.createElement('ul');for(const value of body){const li=document.createElement('li');li.textContent=value;ul.append(li)}section.append(ul)}
-      else{const p=document.createElement('p');p.textContent=body;section.append(p)}
-      details.append(section);
-    }
-  }
   function mask(node,r){const [x,y,w,h]=r;node.style.clipPath='inset('+y+'px '+(1366-x-w)+'px '+(683-y-h)+'px '+x+'px round 12px)';}
   function resize(){
     if(!active)return;
@@ -303,8 +364,7 @@
     const open=()=>{
       const startRect=document.querySelector('#caseCamera').getBoundingClientRect();
       savedY=scrollY;previous=button;active=key;dispatchEvent(new Event('manuscriptopen'));
-      document.getElementById('murtiTitle').textContent=data.title;document.getElementById('murtiClient').textContent=data.client;
-      fill([...data.left,...data.right]);fillEvidence(key);
+      renderCase(key);
       resize();dialog.showModal();document.documentElement.classList.add('reading');article.scrollTop=0;
       close.focus({preventScroll:true});
       const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
