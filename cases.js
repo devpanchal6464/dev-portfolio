@@ -37,6 +37,137 @@
     ]}
   };
   const dialog=document.getElementById('murtiReader'), close=document.getElementById('murtiClose'), listen=document.getElementById('murtiListen'), shot=document.getElementById('murtiShot'), eyes=document.getElementById('murtiEyes'), mouth=document.getElementById('murtiMouth'), details=document.getElementById('murtiDetails'), article=dialog.querySelector('.cloud-content');
+  // Evidence from the previous portfolio. Images are requested only inside the
+  // selected reader, never while loading the animated journey.
+  const imageBase = 'assets/case-studies/';
+  const videoBase = 'assets/case-studies/';
+  const isVideo = file => /\.mp4$/i.test(file);
+  const mediaURL = file => (isVideo(file) ? videoBase : imageBase) + file;
+  const evidence = {
+    seo: [
+      ['mob1.png','Keyword: Gangrene treatment'],
+      ['mob3.png','Keyword: Cyprus student visa'],
+      ['mob2.png','Keyword: AIIMS Delhi online registration']
+    ],
+    commerce: ['groom1.png','groom2.png','groom3.png','groom4.png','groom5.png'].map((file,i)=>[file,'Groom Canine / Shop Canine — '+(i+1)]),
+    web: ['mymbbs1.png','mymbbs3.png','mymbbs2.png','mymbbs4.png','mymbbs5.png','mymbbs6.png'].map((file,i)=>[file,'MyMBBSAdmission — '+(i+1)]),
+    social: [
+      ...['social1.png','social3.png','social2.png','social4.png','social5.jpg','social6.jpg'].map((file,i)=>[file,'Social media & creative work — '+(i+1)]),
+      ['social7.mp4','Social media video — 1'],
+      ['social8.mp4','Social media video — 2'],
+      ['social9.png','Social media & creative work — 7']
+    ],
+    leadership: []
+  };
+  const galleryStyle=document.createElement('style');
+  galleryStyle.textContent=`
+    #murtiDetails .case-evidence {margin:20px 0 8px;padding-top:12px;border-top:1px solid #80523480}
+    #murtiDetails .case-evidence h3{margin:0 0 7px}
+    #murtiDetails .case-evidence-note{font-size:.75em;font-style:italic;color:#684329;margin:0 0 10px}
+    #murtiDetails .case-evidence-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,125px),1fr));gap:10px}
+    #murtiDetails .case-evidence-card{box-sizing:border-box;display:flex;flex-direction:column;align-items:stretch;gap:0;min-width:0;width:100%;padding:4px;background:#d3b17c;border:1px solid #805538;border-radius:2px;box-shadow:0 2px 4px #4b271d35;cursor:zoom-in;color:#412819;font:inherit;text-align:left;white-space:normal}
+    #murtiDetails .case-evidence-card:hover,#murtiDetails .case-evidence-card:focus-visible{border-color:#743a22;box-shadow:0 0 0 2px #743a2290;outline:none}
+    #murtiDetails .case-evidence-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#e5d4b5;border:1px solid #956d44;box-sizing:border-box}
+    #murtiDetails .case-evidence-card.video-card{cursor:pointer}
+    #murtiDetails .case-evidence-card .video-preview{display:grid;place-items:center;box-sizing:border-box;width:100%;aspect-ratio:4/3;background:radial-gradient(ellipse,#6c4129,#35251b);border:1px solid #a67948;color:#f4dbb4;padding:5px}
+    #murtiDetails .video-preview b{display:grid;place-items:center;border:1px solid #c89c65;border-radius:50%;width:44px;height:44px;font-size:20px;font-weight:400;padding-left:2px;box-sizing:border-box}
+    #caseEvidenceViewer .evidence-image-area video{display:block;width:100%;height:100%;max-height:100%;object-fit:contain}
+    #caseEvidenceViewer [hidden]{display:none!important}
+    #murtiDetails .case-evidence-card img[hidden]{display:none}
+    #murtiDetails .case-evidence-card span{display:block;padding:6px 4px 4px;font-size:.69em;line-height:1.25;overflow-wrap:anywhere}
+    #caseEvidenceViewer{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(96vw,1400px);height:min(94dvh,1000px);max-width:none;max-height:none;padding:14px;border:1px solid #a37a4a;border-radius:2px;background:#2d2018;color:#f4dfbf;font-family:Georgia,serif;overflow:hidden}
+    #caseEvidenceViewer[open]{display:flex;flex-direction:column;gap:9px}
+    #caseEvidenceViewer::backdrop{background:#120d0adb}
+    #caseEvidenceViewer .evidence-header,#caseEvidenceViewer .evidence-footer{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+    #caseEvidenceViewer h2{font-size:clamp(15px,2vw,23px);line-height:1.2;margin:0;flex:1;min-width:0;overflow-wrap:anywhere}
+    #caseEvidenceViewer button,#caseEvidenceViewer a{box-sizing:border-box;background:#473125;border:1px solid #aa8053;color:#f4dfbf;border-radius:2px;padding:8px 12px;min-height:38px;font:inherit;font-size:14px;cursor:pointer;text-decoration:none}
+    #caseEvidenceViewer button:hover,#caseEvidenceViewer a:hover{background:#60432f}
+    #caseEvidenceViewer button:focus-visible,#caseEvidenceViewer a:focus-visible{outline:2px solid #f1d49f;outline-offset:2px}
+    #caseEvidenceViewer button:disabled{opacity:.35;cursor:default}
+    #caseEvidenceViewer .evidence-image-area{min-height:0;flex:1;display:grid;grid-template: minmax(0,1fr) / minmax(0,1fr);place-items:center;overflow:auto;overscroll-behavior:contain;background:#18120e;border:1px solid #6a4833}
+    #caseEvidenceViewer .evidence-image-area img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+    #caseEvidenceViewer .evidence-image-area.enlarged{display:block;cursor:zoom-out}
+    #caseEvidenceViewer .evidence-image-area.enlarged img{max-width:none;max-height:none;min-width:100%;height:auto}
+    #caseEvidenceViewer .evidence-counter{font-size:13px}
+    @media(max-width:650px){#murtiDetails .case-evidence-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#murtiDetails .case-evidence-card{padding:3px}#caseEvidenceViewer{padding:9px}#caseEvidenceViewer button,#caseEvidenceViewer a{padding:7px 9px;font-size:12px}}
+  `;
+  document.head.append(galleryStyle);
+  const viewer=document.createElement('dialog');
+  viewer.id='caseEvidenceViewer';
+  viewer.setAttribute('aria-labelledby','caseEvidenceTitle');
+  viewer.innerHTML='<div class="evidence-header"><h2 id="caseEvidenceTitle"></h2><button type="button" data-action="close">Close ×</button></div><div class="evidence-image-area"><img alt=""><video controls playsinline preload="none" hidden></video></div><div class="evidence-footer"><button type="button" data-action="prev">‹ Previous</button><span class="evidence-counter" aria-live="polite"></span><button type="button" data-action="next">Next ›</button><button type="button" data-action="zoom" aria-pressed="false">Zoom in</button><a target="_blank" rel="noopener noreferrer">Open original</a></div>';
+  document.body.append(viewer);
+  const viewImg=viewer.querySelector('img'), viewTitle=viewer.querySelector('h2'), viewArea=viewer.querySelector('.evidence-image-area'), viewCounter=viewer.querySelector('.evidence-counter'), viewLink=viewer.querySelector('a'), viewPrev=viewer.querySelector('[data-action="prev"]'), viewNext=viewer.querySelector('[data-action="next"]'), viewZoom=viewer.querySelector('[data-action="zoom"]'), viewClose=viewer.querySelector('[data-action="close"]');
+  const viewVideo=viewer.querySelector('video');
+  let evidenceList=[],evidenceIndex=0,returnFocus=null;
+  function setZoom(on){
+    viewArea.classList.toggle('enlarged',on);viewZoom.textContent=on?'Fit image':'Zoom in';viewZoom.setAttribute('aria-pressed',String(on));viewArea.scrollTop=0;viewArea.scrollLeft=0;
+  }
+  function clearVideo(){
+    viewVideo.pause();
+    if(viewVideo.hasAttribute('src')){viewVideo.removeAttribute('src');viewVideo.load();}
+  }
+  function updateViewer(){
+    const [file,label]=evidenceList[evidenceIndex];setZoom(false);
+    clearVideo();
+    const video=isVideo(file),url=mediaURL(file);
+    viewTitle.textContent=label;viewLink.href=url;
+    viewImg.hidden=video;viewVideo.hidden=!video;viewZoom.hidden=video;
+    if(video){
+      viewImg.removeAttribute('src');
+      clearTimeout(awakenTimer);stopSpeech();
+      viewVideo.setAttribute('aria-label',label);viewVideo.src=url;
+    }else{
+      viewImg.alt=label;viewImg.src=url;
+    }
+    viewCounter.textContent=(evidenceIndex+1)+' / '+evidenceList.length;
+    viewPrev.disabled=evidenceIndex===0;viewNext.disabled=evidenceIndex===evidenceList.length-1;
+  }
+  function openEvidence(list,index,trigger){
+    returnFocus=trigger;evidenceList=list;evidenceIndex=index;updateViewer();
+    viewer.showModal();viewClose.focus({preventScroll:true});
+  }
+  function stepEvidence(delta){
+    const next=evidenceIndex+delta;
+    if(next>=0&&next<evidenceList.length){evidenceIndex=next;updateViewer();}
+  }
+  viewClose.addEventListener('click',()=>viewer.close());
+  viewPrev.addEventListener('click',()=>stepEvidence(-1));
+  viewNext.addEventListener('click',()=>stepEvidence(1));
+  viewZoom.addEventListener('click',()=>setZoom(!viewArea.classList.contains('enlarged')));
+  viewer.addEventListener('keydown',e=>{
+    if(e.target===viewVideo)return;
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();e.stopPropagation();stepEvidence(e.key==='ArrowLeft'?-1:1);}
+  });
+  viewer.addEventListener('close',()=>{clearVideo();viewImg.removeAttribute('src');if(dialog.open)returnFocus?.focus({preventScroll:true});returnFocus=null});
+  dialog.addEventListener('close',()=>{if(viewer.open)viewer.close()});
+  function fillEvidence(key){
+    const list=evidence[key]||[];
+    if(!list.length)return;
+    const section=document.createElement('section');section.className='case-evidence';
+    const title=document.createElement('h3');title.textContent='Visual Highlights';
+    const note=document.createElement('p');note.className='case-evidence-note';note.textContent=list.some(([file])=>isVideo(file))?'Select an image to inspect it or a video to play.':'Select an image to inspect it.';
+    const grid=document.createElement('div');grid.className='case-evidence-grid';
+    list.forEach(([file,label],index)=>{
+      const button=document.createElement('button');button.type='button';button.className='case-evidence-card';
+      const caption=document.createElement('span');caption.textContent=label;
+      if(isVideo(file)){
+        button.classList.add('video-card');button.setAttribute('aria-label','Play '+label);
+        const preview=document.createElement('div');preview.className='video-preview';preview.setAttribute('aria-hidden','true');
+        const icon=document.createElement('b');icon.textContent='▶';preview.append(icon);
+        button.append(preview,caption);
+      }else{
+        button.setAttribute('aria-label','Enlarge '+label);
+        const img=document.createElement('img');img.alt=label;img.loading='lazy';img.decoding='async';
+        img.addEventListener('error',()=>{img.hidden=true;caption.textContent=label+' — image unavailable';},{once:true});
+        img.src=mediaURL(file);
+        button.append(img,caption);
+      }
+      button.addEventListener('click',()=>openEvidence(list,index,button));
+      grid.append(button);
+    });
+    section.append(title,note,grid);details.append(section);
+  }
   // Coordinates describe local facial areas in the 1366 x 683 painted world.
   // One alternate painted cel is masked to each eye/mouth area; all other art stays still.
   const portraits={
@@ -106,7 +237,7 @@
       const startRect=document.querySelector('#caseCamera').getBoundingClientRect();
       savedY=scrollY;previous=button;active=key;dispatchEvent(new Event('manuscriptopen'));
       document.getElementById('murtiTitle').textContent=data.title;document.getElementById('murtiClient').textContent=data.client;
-      fill([...data.left,...data.right]);
+      fill([...data.left,...data.right]);fillEvidence(key);
       resize();dialog.showModal();document.documentElement.classList.add('reading');article.scrollTop=0;
       close.focus({preventScroll:true});
       const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
