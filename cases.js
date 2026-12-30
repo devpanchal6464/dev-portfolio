@@ -71,7 +71,17 @@
     #murtiDetails .case-evidence-card.video-card{cursor:pointer}
     #murtiDetails .case-evidence-card .video-preview{display:grid;place-items:center;box-sizing:border-box;width:100%;aspect-ratio:4/3;background:radial-gradient(ellipse,#6c4129,#35251b);border:1px solid #a67948;color:#f4dbb4;padding:5px}
     #murtiDetails .video-preview b{display:grid;place-items:center;border:1px solid #c89c65;border-radius:50%;width:44px;height:44px;font-size:20px;font-weight:400;padding-left:2px;box-sizing:border-box}
-    #caseEvidenceViewer .evidence-image-area video{display:block;width:100%;height:100%;max-height:100%;object-fit:contain}
+    #caseEvidenceViewer .evidence-image-area video{display:block;position:absolute;inset:0;width:100%;height:100%;max-height:100%;object-fit:contain;background:#19110d;transition:opacity .18s}
+    #caseEvidenceViewer .evidence-image-area{position:relative}
+    #caseEvidenceViewer .evidence-image-area.video-stage{background:radial-gradient(ellipse at 50% 42%,#513525 0%,#261912 52%,#18110c 100%);overflow:hidden}
+    #caseEvidenceViewer .video-stage.preview-pending video{opacity:0}
+    #caseEvidenceViewer .video-stage .video-overlay{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;pointer-events:none;background:linear-gradient(transparent 27%,#160c0750 50%,transparent 73%)}
+    #caseEvidenceViewer .video-stage button.video-play{pointer-events:auto;display:grid;place-items:center;gap:9px;border:0;background:transparent;color:#fff1d3;font:600 clamp(14px,1.2vw,19px) Georgia,serif;text-shadow:0 2px 5px #000;min-width:120px;padding:10px}
+    #caseEvidenceViewer .video-play .play-disc{box-sizing:border-box;width:clamp(74px,8vw,108px);height:clamp(74px,8vw,108px);border-radius:50%;display:grid;place-items:center;padding-left:.08em;background:#281810db;border:2px solid #e4c18b;box-shadow:0 3px 25px #0009,inset 0 0 0 4px #b98a4733;color:#ffe5ac;font:400 clamp(27px,3vw,42px) Georgia,serif;transition:background .18s,transform .18s}
+    #caseEvidenceViewer button.video-play:hover .play-disc,#caseEvidenceViewer button.video-play:focus-visible .play-disc{background:#6c442a;transform:scale(1.07)}
+    #caseEvidenceViewer .video-status{margin:0;color:#f1d7ad;font-size:13px;text-shadow:0 2px 4px #000;background:#23160edc;padding:5px 10px;border-radius:2px;line-height:1.25;text-align:center}
+    #caseEvidenceViewer .video-status:empty{display:none}
+    @media(prefers-reduced-motion:reduce){#caseEvidenceViewer .video-play .play-disc,#caseEvidenceViewer .evidence-image-area video{transition:none}}
     #caseEvidenceViewer [hidden]{display:none!important}
     #murtiDetails .case-evidence-card img[hidden]{display:none}
     #murtiDetails .case-evidence-card span{display:block;padding:6px 4px 4px;font-size:.69em;line-height:1.25;overflow-wrap:anywhere}
@@ -95,16 +105,67 @@
   const viewer=document.createElement('dialog');
   viewer.id='caseEvidenceViewer';
   viewer.setAttribute('aria-labelledby','caseEvidenceTitle');
-  viewer.innerHTML='<div class="evidence-header"><h2 id="caseEvidenceTitle"></h2><button type="button" data-action="close">Close ×</button></div><div class="evidence-image-area"><img alt=""><video controls playsinline preload="none" hidden></video></div><div class="evidence-footer"><button type="button" data-action="prev">‹ Previous</button><span class="evidence-counter" aria-live="polite"></span><button type="button" data-action="next">Next ›</button><button type="button" data-action="zoom" aria-pressed="false">Zoom in</button><a target="_blank" rel="noopener noreferrer">Open original</a></div>';
+  viewer.innerHTML='<div class="evidence-header"><h2 id="caseEvidenceTitle"></h2><button type="button" data-action="close">Close ×</button></div><div class="evidence-image-area"><img alt=""><video controls playsinline preload="none" hidden></video><div class="video-overlay" hidden><button type="button" class="video-play" aria-label="Play video"><span class="play-disc" aria-hidden="true">▶</span><span class="play-label">Play video</span></button><p class="video-status" role="status" aria-live="polite"></p></div></div><div class="evidence-footer"><button type="button" data-action="prev">‹ Previous</button><span class="evidence-counter" aria-live="polite"></span><button type="button" data-action="next">Next ›</button><button type="button" data-action="zoom" aria-pressed="false">Zoom in</button><a target="_blank" rel="noopener noreferrer">Open original</a></div>';
   document.body.append(viewer);
   const viewImg=viewer.querySelector('img'), viewTitle=viewer.querySelector('h2'), viewArea=viewer.querySelector('.evidence-image-area'), viewCounter=viewer.querySelector('.evidence-counter'), viewLink=viewer.querySelector('a'), viewPrev=viewer.querySelector('[data-action="prev"]'), viewNext=viewer.querySelector('[data-action="next"]'), viewZoom=viewer.querySelector('[data-action="zoom"]'), viewClose=viewer.querySelector('[data-action="close"]');
-  const viewVideo=viewer.querySelector('video');
+  const viewVideo=viewer.querySelector('video'),videoOverlay=viewer.querySelector('.video-overlay'),videoPlay=viewer.querySelector('.video-play'),videoStatus=viewer.querySelector('.video-status'),playLabel=videoPlay.querySelector('.play-label');
+  let previewTimer=0,previewPosition=0,videoStarted=false,videoAttempt=0,activeVideoURL='';
+  function previewReady(){
+    if(!activeVideoURL)return;
+    viewArea.classList.remove('preview-pending');
+    clearTimeout(previewTimer);
+    if(!videoStarted && viewVideo.paused)videoStatus.textContent='';
+  }
+  function showVideoPrompt(label='Play video',status=''){
+    videoOverlay.hidden=false;videoPlay.hidden=false;playLabel.textContent=label;videoPlay.setAttribute('aria-label',label);videoStatus.textContent=status;
+  }
+  function startVideo(){
+    if(!activeVideoURL)return;
+    const attempt=++videoAttempt;
+    videoStatus.textContent='Starting video…';
+    if(viewVideo.error){viewVideo.load();}
+    viewVideo.play().catch(()=>{
+      if(attempt===videoAttempt && activeVideoURL)showVideoPrompt('Play video','Press Play to retry, or open the original video.');
+    });
+  }
+  videoPlay.addEventListener('click',startVideo);
+  viewVideo.addEventListener('loadedmetadata',()=>{
+    if(!activeVideoURL || videoStarted || !viewVideo.paused)return;
+    // A short seek requests an actual preview frame without autoplay.
+    if(Number.isFinite(viewVideo.duration)&&viewVideo.duration>0){
+      previewPosition=Math.min(1,viewVideo.duration/4);
+      try{viewVideo.currentTime=previewPosition;}catch(_){}
+    }
+    if(viewVideo.readyState>=2)previewReady();
+  });
+  viewVideo.addEventListener('loadeddata',previewReady);
+  viewVideo.addEventListener('seeked',()=>{if(viewVideo.readyState>=2)previewReady()});
+  viewVideo.addEventListener('play',()=>{
+    if(!activeVideoURL)return;
+    // Both the central and native Play controls start at the beginning.
+    if(!videoStarted){
+      videoStarted=true;
+      if(previewPosition>0 && Math.abs(viewVideo.currentTime-previewPosition)<.4){
+        try{viewVideo.currentTime=0;}catch(_){}
+      }
+    }
+    videoPlay.hidden=true;videoOverlay.hidden=false;videoStatus.textContent='Starting video…';
+  });
+  viewVideo.addEventListener('playing',()=>{if(activeVideoURL){previewReady();videoOverlay.hidden=true;videoStatus.textContent=''}});
+  viewVideo.addEventListener('waiting',()=>{if(activeVideoURL&&videoStarted&&!viewVideo.paused){videoOverlay.hidden=false;videoPlay.hidden=true;videoStatus.textContent='Buffering video…'}});
+  viewVideo.addEventListener('pause',()=>{if(activeVideoURL&&videoStarted&&!viewVideo.ended){videoOverlay.hidden=true;videoStatus.textContent=''}});
+  viewVideo.addEventListener('ended',()=>{if(activeVideoURL)showVideoPrompt('Replay video')});
+  viewVideo.addEventListener('error',()=>{if(activeVideoURL){clearTimeout(previewTimer);showVideoPrompt('Retry video','Video could not load. Try again or open the original.')}});
+
   let evidenceList=[],evidenceIndex=0,returnFocus=null;
   function setZoom(on){
     viewArea.classList.toggle('enlarged',on);viewZoom.textContent=on?'Fit image':'Zoom in';viewZoom.setAttribute('aria-pressed',String(on));viewArea.scrollTop=0;viewArea.scrollLeft=0;
   }
   function clearVideo(){
-    viewVideo.pause();
+    activeVideoURL='';++videoAttempt;clearTimeout(previewTimer);
+    videoStarted=false;previewPosition=0;videoOverlay.hidden=true;videoStatus.textContent='';
+    viewArea.classList.remove('video-stage','preview-pending');
+    viewVideo.pause();viewVideo.preload='none';
     if(viewVideo.hasAttribute('src')){viewVideo.removeAttribute('src');viewVideo.load();}
   }
   function updateViewer(){
@@ -116,7 +177,13 @@
     if(video){
       viewImg.removeAttribute('src');
       clearTimeout(awakenTimer);stopSpeech();
-      viewVideo.setAttribute('aria-label',label);viewVideo.src=url;
+      activeVideoURL=url;viewArea.classList.add('video-stage','preview-pending');
+      showVideoPrompt('Play video','Loading preview…');
+      viewVideo.setAttribute('aria-label',label);
+      viewVideo.preload='metadata';viewVideo.src=url;viewVideo.load();
+      previewTimer=setTimeout(()=>{
+        if(activeVideoURL===url&&!videoStarted)videoStatus.textContent='Press Play to watch';
+      },5000);
     }else{
       viewImg.alt=label;viewImg.src=url;
     }
