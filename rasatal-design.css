@@ -79,9 +79,7 @@
 
 /* Original shadows remain above the walls; turn off the text-only
    multiply treatment, which would turn ivory back into muddy ochre. */
-#leadershipPanel{color:var(--ras-cream);mix-blend-mode:normal;opacity:1;text-shadow:0 1px #471a13aa}
-#leadershipPanel h2{font-weight:700}
-#leadershipPanel ul{font-weight:600}
+
 .skills-inscription{color:var(--ras-ink);mix-blend-mode:normal;opacity:1;text-shadow:none}
 .skills-inscription h2{color:#6f2118;font-weight:700}
 .skills-inscription ul{font-weight:600}
