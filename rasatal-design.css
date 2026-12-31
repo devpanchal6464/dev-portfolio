@@ -184,3 +184,6 @@
 }
 /* Keep the longest quote safely within the irregular painted inner face. */
 .ras-testimony blockquote{max-width:190px}
+.ras-testimony {
+    top: 146px;
+}
