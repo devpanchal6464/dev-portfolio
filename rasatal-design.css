@@ -1,0 +1,227 @@
+/* RASATAL · approved mineral-pigment treatment v80
+   Additive only: original camera, artwork, motion, links, media and audio remain intact. */
+:root {
+  --ras-ink: #24160e;
+  --ras-cream: #fff0d5;
+  --ras-light: #f8e4c1;
+  --ras-red: #7d281c;
+  --ras-rule: #e2b78680;
+}
+/* Pigment sits on the existing plaster, not on the character or camera.
+   Multiply retains the original brushwork, cracks and surface grain. */
+#camera::before,
+#achievementCamera::before,
+#talatalaCamera::before,
+.ras-camera:has(>.ras-career)::before,
+.well-court::before {
+  content:"";
+  position:absolute; inset:0;
+  z-index:1; pointer-events:none;
+  background:#b04d36;
+  mix-blend-mode:multiply;
+}
+/* Lower entry wall, bounded by the original cracked plaster. */
+#camera::before {
+  clip-path:polygon(42.68% 57.81%, 43.46% 57.23%, 43.46% 56.58%, 44.43% 55.99%, 44.24% 55.53%, 45.51% 55.08%, 46.58% 54.69%, 46.68% 53.84%, 47.85% 53.71%, 48.63% 52.93%, 49.90% 52.73%, 50.00% 52.02%, 51.07% 51.82%, 51.46% 51.30%, 52.73% 51.43%, 53.52% 50.85%, 54.39% 51.24%, 55.47% 50.98%, 56.54% 50.39%, 57.32% 50.46%, 58.40% 49.80%, 59.38% 49.74%, 59.57% 48.83%, 60.74% 48.50%, 61.52% 47.85%, 62.99% 47.92%, 63.57% 47.33%, 64.75% 47.85%, 66.21% 47.85%, 67.68% 48.37%, 69.24% 48.05%, 69.43% 47.46%, 70.61% 47.46%, 71.39% 47.92%, 72.36% 48.11%, 73.24% 48.89%, 73.44% 49.67%, 74.61% 49.93%, 75.29% 50.65%, 76.27% 50.78%, 77.05% 49.80%, 78.03% 50.20%, 78.81% 49.93%, 79.69% 50.65%, 80.37% 50.78%, 80.27% 52.21%, 80.66% 52.99%, 79.98% 53.71%, 80.96% 54.75%, 80.66% 55.73%, 81.05% 56.58%, 80.47% 57.36%, 81.45% 58.27%, 80.76% 59.11%, 82.03% 59.83%, 82.23% 61.13%, 81.35% 62.17%, 81.25% 63.61%, 80.27% 64.45%, 80.37% 65.62%, 79.49% 66.60%, 78.71% 67.32%, 78.71% 68.62%, 79.69% 69.66%, 79.49% 70.57%, 78.52% 71.61%, 77.64% 72.27%, 76.07% 72.40%, 75.10% 73.05%, 73.73% 73.24%, 72.75% 72.98%, 72.07% 73.70%, 71.00% 74.22%, 69.63% 74.02%, 68.46% 74.67%, 67.58% 74.28%, 66.50% 74.41%, 65.62% 75.00%, 64.26% 74.87%, 63.28% 75.46%, 62.01% 75.52%, 61.13% 74.87%, 59.77% 74.87%, 59.47% 74.22%, 57.71% 74.67%, 56.74% 74.02%, 55.86% 74.61%, 54.98% 73.83%, 53.91% 73.89%, 53.12% 72.98%, 51.95% 73.31%, 50.78% 72.92%, 49.71% 72.20%, 49.12% 70.90%, 49.80% 70.05%, 49.12% 69.34%, 50.10% 68.49%, 48.93% 68.10%, 49.51% 67.25%, 48.54% 66.54%, 47.36% 66.41%, 46.39% 66.93%, 45.31% 66.41%, 44.34% 65.62%, 43.75% 64.39%, 43.07% 63.28%, 42.68% 61.85%, 42.48% 60.48%, 42.68% 59.38%);
+}
+/* Four independent recessed arch faces. The connecting edges retrace
+   themselves (evenodd), so there is no paint on the dividing pillars. */
+#achievementCamera::before {
+  background:#b24b34;
+  clip-path:polygon(evenodd,
+    15.6% 70%,15.6% 61%,15.3% 56%,15.4% 51%,16.4% 47.5%,18% 46%,19.7% 45%,21.8% 41.8%,23.1% 44%,24.4% 45.4%,26.3% 46%,27.8% 48.8%,28.8% 53%,29% 60.6%,28.6% 65.9%,27.5% 69.6%,25.4% 70.9%,19.1% 71%,17.3% 69.6%,15.6% 70%,
+    31.8% 70%,31.8% 61%,31.6% 56%,31.9% 51%,33% 48%,34.8% 46%,36.9% 45.2%,38.8% 41.7%,40.6% 44.5%,42.5% 46%,44.1% 47.6%,45.3% 51.8%,45.9% 60%,45.3% 65.7%,44.1% 69.5%,42% 71%,35.5% 71%,33.5% 69.5%,31.8% 70%,
+    48.6% 70%,48.5% 61%,48.4% 55%,48.7% 51%,49.8% 47.6%,51.6% 46%,53.5% 45.2%,55.5% 41.7%,57.1% 44.6%,59.2% 46.2%,60.8% 47.8%,62% 52%,62.5% 60%,62% 65.5%,60.8% 69.6%,58.6% 71%,52% 71%,50.1% 69.5%,48.6% 70%,
+    65.2% 70%,65.2% 61%,65.1% 55%,65.4% 51%,66.5% 47.7%,68.3% 46%,70.1% 45.3%,72% 41.9%,73.7% 44.6%,75.9% 46%,77.5% 48%,78.6% 52%,79.1% 61%,78.6% 65.8%,77.4% 69.7%,75.2% 71%,68.7% 71%,66.7% 69.5%,65.2% 70%,
+    48.6% 70%,31.8% 70%,15.6% 70%
+  );
+}
+/* Leadership wall: keep the faded mural to the left and the diya to the right. */
+#talatalaCamera::before {
+  clip-path:polygon(46.79% 25.62%, 47.78% 24.89%, 48.93% 25.04%, 50.08% 24.45%, 51.32% 24.16%, 52.72% 24.74%, 54.04% 24.30%, 55.11% 24.74%, 56.18% 24.45%, 57.33% 23.72%, 58.73% 24.60%, 59.97% 24.30%, 61.37% 24.01%, 62.44% 24.60%, 64.17% 24.89%, 65.32% 24.45%, 66.39% 24.89%, 67.63% 25.48%, 68.78% 24.89%, 70.02% 25.62%, 70.68% 27.09%, 71.58% 27.67%, 71.75% 29.58%, 71.17% 31.63%, 71.99% 33.24%, 71.33% 35.58%, 71.58% 37.48%, 70.84% 39.39%, 71.17% 41.73%, 70.92% 43.63%, 71.33% 44.95%, 71.17% 47.44%, 70.76% 49.49%, 71.42% 51.54%, 70.76% 53.44%, 70.35% 55.78%, 69.85% 57.54%, 68.95% 58.27%, 68.62% 59.88%, 67.71% 61.49%, 66.64% 62.37%, 65.73% 63.69%, 64.42% 64.28%, 63.59% 66.03%, 62.11% 66.18%, 60.87% 67.06%, 59.47% 66.76%, 58.07% 67.64%, 56.75% 67.06%, 55.44% 67.50%, 53.95% 66.62%, 52.88% 67.20%, 51.65% 66.18%, 50.66% 66.62%, 49.51% 65.59%, 48.43% 65.89%, 47.20% 64.86%, 46.71% 63.54%, 46.05% 61.49%, 45.63% 59.44%, 46.13% 57.39%, 45.39% 55.20%, 45.88% 52.86%, 45.22% 50.07%, 45.63% 47.73%, 45.14% 45.39%, 45.80% 42.90%, 45.30% 41.00%, 45.88% 38.36%, 45.72% 36.31%, 46.38% 34.11%, 45.96% 32.21%, 46.54% 29.87%, 46.13% 27.96%);
+}
+/* Root-bound experience plaque: only the upper rock is red. */
+.ras-camera:has(>.ras-career)::before {
+  clip-path:polygon(54% 50.5%,54.4% 47%,56% 42.8%,59% 38.8%,62.5% 36.4%,66% 34.1%,70% 33.2%,74.1% 32.9%,77.2% 34%,80.2% 37.2%,82.5% 41.1%,83.5% 45.3%,83.8% 49.1%,82.1% 51%,78.1% 52.2%,74% 52.2%,68.8% 51.4%,64.7% 51%,60% 51.7%,57% 52.1%);
+}
+/* Testimonial slab: keep the lotus border and the temple surroundings. */
+.well-court::before {
+  clip-path:polygon(67.30% 21.82%, 67.79% 19.91%, 69.44% 18.74%, 70.51% 17.28%, 72.32% 16.84%, 73.39% 15.81%, 74.96% 15.96%, 76.19% 15.08%, 77.76% 15.08%, 78.91% 15.96%, 80.23% 15.52%, 81.47% 16.40%, 82.54% 16.11%, 83.77% 16.98%, 84.60% 18.45%, 85.17% 20.50%, 85.42% 23.43%, 85.50% 26.06%, 85.26% 28.11%, 85.75% 29.43%, 85.17% 31.33%, 85.42% 33.09%, 84.68% 34.99%, 85.01% 37.04%, 85.42% 39.24%, 84.93% 41.58%, 85.67% 43.78%, 84.93% 45.97%, 85.01% 48.32%, 84.43% 50.37%, 84.60% 52.42%, 84.10% 54.47%, 83.03% 56.52%, 82.54% 58.13%, 80.97% 59.59%, 79.24% 60.18%, 77.51% 60.47%, 75.95% 60.47%, 74.96% 60.18%, 73.81% 60.76%, 72.49% 60.76%, 71.33% 60.18%, 70.26% 60.61%, 69.03% 59.88%, 67.96% 59.59%, 66.89% 60.32%, 65.73% 59.30%, 65.16% 58.27%, 65.65% 55.93%, 65.16% 53.44%, 65.98% 51.24%, 65.49% 49.49%, 66.39% 47.73%, 65.90% 44.66%, 66.72% 42.31%, 66.23% 39.97%, 66.89% 38.21%, 66.56% 35.72%, 67.05% 33.53%, 66.80% 30.75%, 67.22% 28.26%, 66.89% 25.92%);
+}
+
+/* Dark, ink-like text on the natural ochre areas. */
+#homePanel, #camera #homePanel h1, #homePanel .role,
+#homePanel .description {color:var(--ras-ink);text-shadow:none}
+#homePanel h1 {font-weight:700;letter-spacing:-.8px}
+#homePanel .role {font-weight:650}
+#homePanel .description {font-weight:600;border-color:#3f281b77}
+#homePanel .links button,#homePanel .links a {
+  color:var(--ras-cream);
+  background:linear-gradient(160deg,#883021,#6d2118);
+  border:1px solid #592017;
+  border-radius:2px;box-shadow:inset 0 0 0 1px #d8ad7450;
+  font-weight:600;text-decoration:none;
+}
+#homePanel .links button:hover,#homePanel .links a:hover {background:#a43b28;color:#fff8e8}
+@media(min-width:651px){
+  #camera #homePanel h1{font-size:45px}
+  #camera #homePanel .role{font-size:19px}
+  #camera #homePanel .description{font-size:14px}
+  #camera #homePanel .links{margin-top:12px}
+}
+/* Cream inscription on the actual red wall. */
+#aboutPanel, #camera #aboutPanel, #camera #aboutPanel h2,
+#aboutPanel .about-role,#aboutPanel .about-intro,#aboutPanel .about-education,
+#aboutPanel .about-education strong,#aboutPanel .about-specialties {
+  color:var(--ras-cream);text-shadow:0 1px #4a1b13a0;
+}
+#aboutPanel .about-role,#aboutPanel .about-education{border-color:var(--ras-rule)}
+#aboutPanel .about-role,#aboutPanel .about-education strong{font-weight:700}
+#aboutPanel .about-intro,#aboutPanel .about-specialties{font-weight:500}
+@media(min-width:651px){
+  #camera #aboutPanel h2{font-size:35px;font-weight:700}
+  #camera #aboutPanel .about-role{font-size:17px}
+  #camera #aboutPanel .about-intro{font-size:15.5px}
+  #camera #aboutPanel .about-specialties{font-size:13px}
+}
+#achievementCamera #achievementPanel h2{color:var(--ras-ink);font-weight:700;text-shadow:none}
+#achievementCamera #achievementPanel h2::before,#achievementCamera #achievementPanel h2::after{background:#392116}
+#achievementPanel .inscriptions dt,
+#achievementCamera #achievementPanel .inscriptions dt,
+#achievementCamera #achievementPanel .inscriptions .metric-label,
+#achievementCamera #achievementPanel .inscriptions .metric-detail {
+  color:var(--ras-cream);text-shadow:0 1px #4a1b13a0;
+}
+#achievementCamera #achievementPanel .inscriptions dt{font-weight:700}
+#achievementCamera #achievementPanel .inscriptions .metric-detail{font-weight:600}
+
+/* World-mounted boards: only their own art is changed. No proximity,
+   positions, opacity, pointer events, z-index or lantern logic changed. */
+#caseCamera .shrine-mounted-board{
+  background-image:url('assets/design-v80/board.webp');
+  filter:brightness(.99) saturate(.91) drop-shadow(1px 3px 2px #27130dbb);
+}
+#caseCamera .cellar-inscription {
+  justify-content:center;align-items:center;padding:16px 20px 19px;
+  color:var(--ras-cream);text-shadow:0 1px #351009aa;
+}
+#caseCamera .folios button .wall-inscription,
+#caseCamera .folios button[aria-hidden="false"]:hover .wall-inscription,
+#caseCamera .folios button[aria-hidden="false"]:focus-visible .wall-inscription {
+  color:var(--ras-cream);text-shadow:0 1px #351009aa;
+}
+#caseCamera .folios button .wall-inscription em,
+#caseCamera .folios button:hover .wall-inscription em,
+#caseCamera .folios button:focus-visible .wall-inscription em {
+  color:#fff4da;text-decoration-color:#eac28f;
+}
+#caseCamera .folios button .wall-inscription small{font-weight:500}
+#caseCamera .folios button .wall-inscription strong{font-weight:700}
+
+/* Original shadows remain above the walls; turn off the text-only
+   multiply treatment, which would turn ivory back into muddy ochre. */
+#leadershipPanel{color:var(--ras-cream);mix-blend-mode:normal;opacity:1;text-shadow:0 1px #471a13aa}
+#leadershipPanel h2{font-weight:700}
+#leadershipPanel ul{font-weight:600}
+.skills-inscription{color:var(--ras-ink);mix-blend-mode:normal;opacity:1;text-shadow:none}
+.skills-inscription h2{color:#6f2118;font-weight:700}
+.skills-inscription ul{font-weight:600}
+.ras-career{mix-blend-mode:normal;color:var(--ras-ink);text-shadow:none;opacity:1}
+.ras-career-head{color:var(--ras-cream);text-shadow:0 1px #49190eb0}
+.ras-career-head h2,.ras-career-head p,.ras-career-roles h3{font-weight:700}
+.ras-career-roles p{font-weight:600}
+.ras-shaft-career{color:var(--ras-ink);text-shadow:none}
+.ras-shaft-career b,.ras-shaft-career i{font-weight:600}
+.ras-testimony{mix-blend-mode:normal;color:var(--ras-cream);text-shadow:0 1px #49190eb0}
+.ras-testimony h2{font-weight:700}
+.ras-testimony .ras-review-note,.ras-testimony blockquote,.ras-testimony cite{color:var(--ras-cream)}
+.ras-testimony blockquote{font-weight:500}
+.ras-testimony blockquote:not(:last-child):after{border-color:var(--ras-rule)}
+.approved-final .final-contact{color:var(--ras-ink);text-shadow:none}
+.approved-final .final-contact h2{color:var(--ras-ink);font-weight:700}
+.approved-final .final-contact a{color:var(--ras-ink);font-weight:600}
+.approved-final .final-contact a:hover,.approved-final .final-contact a:focus-visible{color:#6b2118}
+
+/* Reader: textured vermilion panel, accessible ivory ink, no dashboard
+   boxes. The existing JS-generated jump links, evidence and narration stay. */
+#murtiReader .speech-cloud{top:10%;height:80%}
+#murtiReader .speech-cloud::before{
+  content:"";position:absolute;inset:0;
+  background:url('assets/design-v80/reader.webp') center/100% 100% no-repeat;
+  pointer-events:none;
+}
+#murtiReader .speech-cloud .cloud-art{visibility:hidden}
+#murtiReader .speech-cloud .cloud-content{
+  left:15%;right:6.5%;top:9%;bottom:9%;
+  color:var(--ras-cream);font-weight:500;line-height:1.48;
+  font-size:clamp(16px,1.22vw,24px);
+  scrollbar-color:#e3b586 #51170e60;
+}
+#murtiReader .speech-cloud .cloud-content h2{color:#fff4db;font-weight:700;line-height:1.13}
+#murtiReader .speech-cloud .cloud-content h3{color:#fff1d2;font-weight:700}
+#murtiReader .speech-cloud .cloud-client{color:var(--ras-light);font-weight:500;border-bottom-color:var(--ras-rule)}
+#murtiReader #murtiDetails .case-stat-grid{gap:0;grid-template-columns:repeat(auto-fit,minmax(min(100%,125px),1fr))}
+#murtiReader #murtiDetails .case-stat{
+  background:transparent;border:0;box-shadow:none;
+  border-right:1px solid var(--ras-rule);padding:9px 12px;
+}
+#murtiReader #murtiDetails .case-stat:first-child{padding-left:0}
+#murtiReader #murtiDetails .case-stat:last-child{border-right:0}
+#murtiReader #murtiDetails .case-stat strong{color:#fff4db;font-weight:700}
+#murtiReader #murtiDetails .case-stat span{color:var(--ras-cream);font-weight:600}
+#murtiReader #murtiDetails .case-stat small{color:var(--ras-light);font-weight:500}
+#murtiReader #murtiDetails .case-contents{border-bottom-color:var(--ras-rule);gap:8px 15px}
+#murtiReader #murtiDetails .case-contents button{
+  color:#fff0d5;background:none;border:0;padding:3px 0;
+  font-weight:600;text-decoration:underline;text-decoration-color:#e2b786;text-underline-offset:3px;
+}
+#murtiReader #murtiDetails .case-contents button:hover{color:#fff;background:none}
+#murtiReader #murtiDetails .case-contents button:focus-visible{outline-color:#fff0d5}
+#murtiReader #murtiDetails .case-tools{gap:4px 12px}
+#murtiReader #murtiDetails .case-tools li{
+  background:none;border:0;color:var(--ras-cream);
+  padding:0!important;font-weight:500;
+}
+#murtiReader #murtiDetails .case-tools li:not(:last-child)::after{content:' ·';color:#e3b586}
+#murtiReader #murtiDetails .case-evidence{border-top-color:var(--ras-rule)}
+#murtiReader #murtiDetails .case-evidence-note{color:var(--ras-light)}
+#murtiReader #murtiDetails .case-evidence-card{
+  background:#4c1b15;color:var(--ras-cream);border-color:#d2a477;
+}
+#murtiReader #murtiDetails .case-evidence-card:hover,
+#murtiReader #murtiDetails .case-evidence-card:focus-visible{outline:2px solid #f5d2a0;outline-offset:2px}
+#murtiReader #murtiDetails .case-evidence-card span{color:var(--ras-cream)}
+#murtiReader #murtiDetails .case-evidence-card .video-preview{background:#401b17;color:var(--ras-cream)}
+#murtiReader .murti-controls button{color:var(--ras-cream)}
+/* The original responsive layout moves some live plaques out of the
+   camera. Those mobile plaques need their own opaque reading surfaces. */
+@media(max-width:650px){
+  .stage>#homePanel{background:#d6aa78;color:var(--ras-ink)}
+  .stage>#aboutPanel,.stage>#achievementPanel{
+    background:#81301f;color:var(--ras-cream);border-color:#d1a779;
+  }
+  .stage>#achievementPanel h2,
+  .stage>#achievementPanel .inscriptions dt,
+  .stage>#achievementPanel .inscriptions .metric-label,
+  .stage>#achievementPanel .inscriptions .metric-detail{color:var(--ras-cream)}
+  .stage>#achievementPanel .inscriptions>div{border-color:var(--ras-rule)}
+  #murtiReader .speech-cloud{top:32%;left:1%;width:98%;height:60%}
+  #murtiReader .speech-cloud .cloud-content{left:13%;right:7%;top:7%;bottom:8%;font-size:16px;line-height:1.38}
+  #murtiReader .speech-cloud .cloud-content h2{font-size:23px}
+  #murtiReader #murtiDetails .case-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  #murtiReader #murtiDetails .case-stat{padding:7px 6px;border-right:0;border-bottom:1px solid var(--ras-rule)}
+  #murtiReader #murtiDetails .case-stat strong{font-size:23px}
+}
+
+/* Final type-size and contrast pass, including the v78 injected styles. */
+#murtiReader .speech-cloud .cloud-content #murtiClient{
+  color:var(--ras-light);font-weight:600;
+}
+@media(min-width:651px){
+  #murtiReader .speech-cloud .cloud-content{font-size:clamp(18px,1.36vw,25px)}
+  #murtiReader #murtiDetails .case-stat strong{font-size:clamp(29px,2.5vw,39px)}
+  #achievementCamera #achievementPanel .inscriptions .metric-detail{font-size:14px}
+  #achievementCamera #achievementPanel .inscriptions dt{font-size:41px}
+}
+/* Keep the longest quote safely within the irregular painted inner face. */
+.ras-testimony blockquote{max-width:190px}
