@@ -1,4 +1,4 @@
-/* Rasatal v82: look-ahead scheduler (compatible with the v73 SceneAssets API).
+/* Rasatal v83: homepage-first scheduler (compatible with the v73 SceneAssets API).
    No visual, audio, scroll-distance or case-study changes. */
 window.SceneAssets=(()=>{
   const groups=new Map(), warmImages=new Map();
@@ -83,7 +83,7 @@ window.SceneAssets=(()=>{
     primary.addEventListener('error',failed);
     // Queue at most a few unique image URLs, not every duplicate DOM layer.
     for(const node of nodes){
-      node.fetchPriority=job.g.name===urgent?'high':'auto';
+      node.fetchPriority=job.g.name===urgent?'high':'low';
       node.decoding='async';
       node.src=job.url;
     }
@@ -92,7 +92,7 @@ window.SceneAssets=(()=>{
   function pump(){
     if(pumping)return;pumping=true;
     try{
-      const limit=urgent?(constrained()?3:6):(constrained()?2:4);
+      const limit=urgent?(constrained()?3:5):(constrained()?1:2);
       while(inFlight<limit){
         let chosen=null,best=Infinity;
         for(const g of groups.values()){
@@ -111,17 +111,18 @@ window.SceneAssets=(()=>{
       }
     }finally{pumping=false}
   }
-  function lookAhead(p,raw){
-    const first=phases.findIndex(phase=>phase.at>p);
-    if(first<0)return;
-    const n=constrained()?1:3;
-    // Begin upcoming scenes even if the visitor is reading and not scrolling.
-    // A fast scroll schedules the crossed boundaries too, but network
-    // concurrency stays capped and the earliest blocked group wins priority.
-    const last=Math.min(phases.length-1,first+n-1);
-    for(let i=first;i<=last;i++)requestGroup(phases[i].name);
-    if(raw>p){
-      for(const phase of phases)if(phase.at<=raw&&!group(phase.name).started)requestGroup(phase.name);
+  function lookAhead(p){
+    // Only the immediate next scene. Never schedule distant groups based
+    // on raw scroll position or start more groups while the visitor rests.
+    if(!homeReady || document.hidden)return;
+    const upcoming=phases.find(phase=>phase.at>p);
+    if(upcoming)requestGroup(upcoming.name);
+  }
+  function promote(name){
+    const g=groups.get(name);
+    if(!g)return;
+    for(const job of g.jobs.values())if(job.state==='loading'){
+      for(const node of job.nodes)node.fetchPriority='high';
     }
   }
   function advance(previous,next,raw){
@@ -136,12 +137,11 @@ window.SceneAssets=(()=>{
         }
       }
     }
-    if(homeReady||previous>.08||blocked)lookAhead(previous,raw);
-    // Schedule enough bandwidth for the next boundary when approaching it.
-    if(!urgent){
-      const upcoming=phases.find(phase=>phase.at>previous&&!group(phase.name).ready);
-      if(upcoming&&upcoming.at-previous<.65){requestGroup(upcoming.name);urgent=upcoming.name}
-    }
+    // At startup (including while the tab's load spinner is active), no
+    // speculative assets are requested. A genuine scene boundary may still
+    // load on demand if the visitor scrolls before window.load.
+    if(homeReady&&!blocked)lookAhead(previous);
+    if(urgent)promote(urgent);
     pump();
     const status=document.getElementById('sceneLoadStatus');
     if(status&&blocked!==lastBlocked)status.hidden=!blocked;
@@ -161,20 +161,20 @@ window.SceneAssets=(()=>{
   for(const [family,count,name] of [['stairs-bare',8,'courtyard'],['door-act',6,'alley']]){
     for(let i=0;i<count;i++)warm(a+'actor/'+family+'-'+i+'.webp',name);
   }
-  // Yield to the large home painting and its character before background
-  // downloads begin. All deferred scene builders have now registered assets.
+  // Wait for the actual window load event, not just the home image's load.
+  // Starting speculative requests before window.load prolonged the tab's
+  // loading spinner in v82. Delay another 800ms and yield to an idle turn.
+  let bootScheduled=false;
   function boot(){
-    if(homeReady)return;
-    const begin=()=>{homeReady=true;lookAhead(position,position);pump()};
-    if('requestIdleCallback' in window)window.requestIdleCallback(begin,{timeout:900});
-    else setTimeout(begin,350);
+    if(bootScheduled)return;
+    bootScheduled=true;
+    setTimeout(()=>{
+      const begin=()=>{homeReady=true;lookAhead(position);pump()};
+      if('requestIdleCallback' in window)window.requestIdleCallback(begin,{timeout:700});
+      else begin();
+    },800);
   }
-  function init(){
-    const home=document.getElementById('landscape');
-    if(!home||home.complete)boot();
-    else {home.addEventListener('load',boot,{once:true});home.addEventListener('error',boot,{once:true})}
-  }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});
-  else setTimeout(init,0);
+  if(document.readyState==='complete')boot();
+  else window.addEventListener('load',boot,{once:true});
   return {register,image,warm,start,advance,status:()=>Object.fromEntries([...groups].map(([name,g])=>[name,{started:g.started,ready:g.ready,complete:g.complete,files:g.jobs.size,pending:[...g.jobs.values()].filter(j=>j.state!=='done').length}]))};
 })();
