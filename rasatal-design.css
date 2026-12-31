@@ -187,3 +187,52 @@
 .ras-testimony {
     top: 146px;
 }
+@media (min-width: 651px) {
+
+    #achievementCamera #achievementPanel .inscriptions > div {
+        top: 324px;
+        width: 160px;
+        height: 123px;
+        padding: 0;
+        box-sizing: border-box;
+        grid-template-rows: 41px 40px 32px;
+        gap: 5px;
+        text-align: center;
+        align-items: start;
+        justify-items: center;
+    }
+
+    #achievementCamera #achievementPanel .inscriptions > div:nth-child(1) {
+        left: 218px;
+    }
+
+    #achievementCamera #achievementPanel .inscriptions > div:nth-child(2) {
+        left: 450px;
+    }
+
+    #achievementCamera #achievementPanel .inscriptions > div:nth-child(3) {
+        left: 678px;
+    }
+
+    #achievementCamera #achievementPanel .inscriptions > div:nth-child(4) {
+        left: 904px;
+    }
+
+    #achievementCamera #achievementPanel .inscriptions dt {
+        font-size: 34px;
+        line-height: 1;
+        align-self: center;
+    }
+
+    #achievementCamera #achievementPanel .metric-label {
+        font-size: 16px;
+        line-height: 1.2;
+        align-self: start;
+    }
+
+    #achievementCamera #achievementPanel .metric-detail {
+        font-size: 12.5px;
+        line-height: 1.2;
+        align-self: start;
+    }
+}
